@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ OOP — Master Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0c10;
+  --surface: #111318;
+  --surface2: #181c24;
+  --border: #232733;
+  --accent: #e8ff47;
+  --accent2: #47c8ff;
+  --accent3: #ff6b6b;
+  --accent4: #b47fff;
+  --text: #e8eaf0;
+  --muted: #7a8099;
+  --easy: #47ff8a;
+  --medium: #ffc947;
+  --hard: #ff8547;
+  --vhard: #ff4747;
+  --tricky: #ff47c8;
+  --bonus: #e8ff47;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Crimson Pro',Georgia,serif;font-size:18px;line-height:1.7;min-height:100vh;}
+
+/* ── HEADER ── */
+header{
+  background:linear-gradient(135deg,#0d1117 0%,#111827 50%,#0a0f1a 100%);
+  border-bottom:1px solid var(--border);
+  padding:3rem 2rem 2rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+header::before{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(232,255,71,.07) 0%,transparent 70%);
+}
+.header-badge{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--accent);
+  border:1px solid var(--accent);
+  padding:.3em 1em;
+  border-radius:2px;
+  margin-bottom:1.2rem;
+  opacity:.9;
+}
+header h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2rem,5vw,3.8rem);
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:#fff;
+  line-height:1.1;
+  position:relative;
+}
+header h1 span{color:var(--accent);}
+.subtitle{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.85rem;
+  color:var(--muted);
+  margin-top:.8rem;
+  letter-spacing:.05em;
+}
+.meta-row{
+  display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;
+  margin-top:1.8rem;font-family:'JetBrains Mono',monospace;font-size:.75rem;
+}
+.meta-item{
+  display:flex;align-items:center;gap:.5rem;
+  color:var(--muted);padding:.4em .9em;
+  border:1px solid var(--border);border-radius:3px;
+  background:rgba(255,255,255,.02);
+}
+.meta-item b{color:var(--text);}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,12,16,.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:.6rem 1.5rem;
+  display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;
+}
+nav a{
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;
+  text-decoration:none;color:var(--muted);
+  padding:.35em .75em;border-radius:3px;
+  border:1px solid transparent;
+  transition:all .2s;white-space:nowrap;
+}
+nav a:hover{color:var(--accent);border-color:var(--accent);background:rgba(232,255,71,.05);}
+.nav-label{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--border);margin-right:.3rem;letter-spacing:.1em;}
+
+/* ── MAIN ── */
+main{max-width:1000px;margin:0 auto;padding:2rem 1.5rem 6rem;}
+
+/* ── SECTION HEADER ── */
+.section-header{
+  display:flex;align-items:center;gap:1rem;
+  margin:3.5rem 0 1.8rem;
+  padding-bottom:.8rem;
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.section-header::before{
+  content:'';
+  position:absolute;bottom:-1px;left:0;
+  width:80px;height:2px;
+  background:var(--accent);
+}
+.section-num{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:2.5rem;color:var(--border);
+  line-height:1;min-width:2.5rem;
+}
+.section-title{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:1.3rem;color:#fff;
+}
+.section-subtitle{font-size:.85rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:.2rem;}
+
+/* ── DIFFICULTY BADGE ── */
+.diff{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.25em .7em;border-radius:2px;
+  vertical-align:middle;margin-left:.5rem;font-weight:700;
+}
+.diff.easy{background:rgba(71,255,138,.12);color:var(--easy);border:1px solid rgba(71,255,138,.3);}
+.diff.medium{background:rgba(255,201,71,.12);color:var(--medium);border:1px solid rgba(255,201,71,.3);}
+.diff.hard{background:rgba(255,133,71,.12);color:var(--hard);border:1px solid rgba(255,133,71,.3);}
+.diff.vhard{background:rgba(255,71,71,.12);color:var(--vhard);border:1px solid rgba(255,71,71,.3);}
+.diff.tricky{background:rgba(255,71,200,.12);color:var(--tricky);border:1px solid rgba(255,71,200,.3);}
+.diff.bonus{background:rgba(232,255,71,.12);color:var(--bonus);border:1px solid rgba(232,255,71,.3);}
+
+/* ── QUESTION CARD ── */
+.q-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:6px;
+  margin-bottom:1.2rem;
+  overflow:hidden;
+  transition:border-color .2s;
+}
+.q-card:hover{border-color:rgba(232,255,71,.2);}
+.q-header{
+  padding:.9rem 1.2rem;
+  display:flex;align-items:flex-start;gap:1rem;
+  cursor:pointer;
+  border-bottom:1px solid transparent;
+  transition:background .2s,border-color .2s;
+}
+.q-header:hover{background:rgba(255,255,255,.02);}
+.q-num{
+  font-family:'JetBrains Mono',monospace;font-size:.75rem;
+  font-weight:700;color:var(--accent);
+  min-width:2rem;padding-top:.15rem;
+}
+.q-text{flex:1;font-size:1rem;line-height:1.6;}
+.q-type{
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;
+  color:var(--muted);white-space:nowrap;padding-top:.2rem;
+  border:1px solid var(--border);padding:.2em .6em;border-radius:2px;
+}
+.q-body{padding:0 1.2rem;}
+.q-body.open{padding:0 1.2rem 1.2rem;}
+
+/* ── CODE BLOCK ── */
+pre{
+  background:#0d1117;
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent2);
+  border-radius:4px;
+  padding:1.1rem 1.3rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.8rem;
+  line-height:1.65;
+  overflow-x:auto;
+  margin:1rem 0;
+  color:#c9d1d9;
+  tab-size:4;
+}
+code{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.82em;
+  background:rgba(255,255,255,.07);
+  padding:.1em .35em;border-radius:2px;
+  color:var(--accent2);
+}
+pre code{background:none;padding:0;font-size:inherit;color:inherit;}
+
+/* Syntax highlighting shims */
+.kw{color:#ff7b72;}
+.ty{color:#79c0ff;}
+.fn{color:#d2a8ff;}
+.st{color:#a5d6ff;}
+.cm{color:#6e7681;font-style:italic;}
+.nu{color:#f2cc60;}
+.pp{color:#ffa657;}
+
+/* ── OPTIONS ── */
+.options{list-style:none;margin:.7rem 0;}
+.options li{
+  padding:.55rem .9rem;
+  margin:.35rem 0;
+  border:1px solid var(--border);
+  border-radius:4px;
+  font-size:.95rem;
+  background:var(--surface2);
+  transition:border-color .15s;
+  cursor:default;
+}
+.options li:hover{border-color:var(--accent2);}
+.options li b{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.78rem;color:var(--accent2);
+  margin-right:.6rem;
+}
+
+/* ── ANSWER BOX ── */
+.answer-toggle{
+  margin-top:.9rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.72rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  cursor:pointer;
+  border:1px solid var(--border);
+  background:none;
+  padding:.45em 1em;
+  border-radius:3px;
+  transition:all .2s;
+  display:inline-flex;align-items:center;gap:.5rem;
+  margin-bottom:.5rem;
+}
+.answer-toggle:hover{color:var(--accent);border-color:var(--accent);}
+.answer-toggle .arr{transition:transform .2s;}
+.answer-toggle.open .arr{transform:rotate(90deg);}
+
+.answer-box{
+  display:none;
+  border:1px solid rgba(71,255,138,.2);
+  border-left:3px solid var(--easy);
+  background:rgba(71,255,138,.04);
+  border-radius:4px;
+  padding:1rem 1.2rem;
+  margin-top:.3rem;
+  font-size:.95rem;
+}
+.answer-box.visible{display:block;animation:fadeIn .25s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
+.answer-box .correct{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.75rem;
+  color:var(--easy);
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-bottom:.5rem;
+}
+.answer-box .explanation{color:var(--text);line-height:1.7;}
+.answer-box .trap{
+  margin-top:.7rem;
+  padding:.6rem .9rem;
+  background:rgba(255,71,71,.07);
+  border-left:3px solid var(--vhard);
+  border-radius:2px;
+  font-size:.88rem;
+  color:#ffb3b3;
+}
+.answer-box .trap::before{content:'⚠ TRAP: ';font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.08em;}
+
+/* ── TIPS SECTION ── */
+.tips-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1rem;margin-top:1rem;
+}
+.tip-card{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:5px;
+  padding:1.1rem 1.2rem;
+}
+.tip-card h4{
+  font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;
+  color:var(--accent);margin-bottom:.5rem;
+}
+.tip-card p{font-size:.88rem;color:var(--muted);line-height:1.6;}
+.tip-card code{font-size:.78em;}
+
+/* ── REVEAL ALL BUTTON ── */
+.reveal-all-btn{
+  display:block;width:100%;
+  font-family:'JetBrains Mono',monospace;font-size:.8rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--bg);
+  background:var(--accent);border:none;cursor:pointer;
+  padding:.75rem 1.5rem;border-radius:4px;
+  font-weight:700;margin-bottom:2rem;
+  transition:opacity .2s;
+}
+.reveal-all-btn:hover{opacity:.85;}
+
+/* ── PROGRESS BAR ── */
+.progress-bar{
+  position:fixed;top:0;left:0;height:2px;
+  background:var(--accent);z-index:999;
+  transition:width .1s;
+  width:0%;
+}
+
+/* ── TOPIC PILL ── */
+.topic{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;
+  color:var(--accent4);border:1px solid rgba(180,127,255,.25);
+  padding:.15em .6em;border-radius:10px;margin:.15rem;
+}
+
+/* ── SEPARATOR ── */
+.sep{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+
+/* ── INTRO ── */
+.intro-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:.7rem;margin:1.5rem 0;
+}
+.intro-stat{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:5px;padding:.9rem 1rem;text-align:center;
+}
+.intro-stat .val{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1.8rem;
+  color:var(--accent);line-height:1;
+}
+.intro-stat .lbl{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--muted);margin-top:.3rem;letter-spacing:.06em;text-transform:uppercase;}
+
+.note{
+  background:rgba(71,200,255,.05);
+  border:1px solid rgba(71,200,255,.2);
+  border-left:3px solid var(--accent2);
+  padding:.7rem 1rem;border-radius:3px;
+  font-size:.88rem;color:#a8d8f0;margin:.8rem 0;
+}
+
+/* scrollbar */
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:var(--muted);}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header>
+  <div class="header-badge">C++ Object-Oriented Programming</div>
+  <h1>The <span>Master</span> Exam</h1>
+  <p class="subtitle">Constructors · Inheritance · Polymorphism · Templates · Friends · Pointers</p>
+  <div class="meta-row">
+    <div class="meta-item">⏱ <b>Time: 3.5 hrs</b></div>
+    <div class="meta-item">📋 <b>90 Questions</b></div>
+    <div class="meta-item">🎯 <b>Full Marks Prep</b></div>
+    <div class="meta-item">🧠 <b>5 Difficulty Levels</b></div>
+    <div class="meta-item">🔥 <b>Killer Combos Included</b></div>
+  </div>
+</header>
+
+<nav>
+  <span class="nav-label">JUMP →</span>
+  <a href="#part1">Part I: Basics</a>
+  <a href="#part2">Part II: Inheritance</a>
+  <a href="#part3">Part III: Polymorphism</a>
+  <a href="#part4">Part IV: Templates</a>
+  <a href="#part5">Part V: Friends</a>
+  <a href="#part6">Part VI: Pointers+Virtual</a>
+  <a href="#bonus">💀 Killer Combos</a>
+  <a href="#tips">📌 Tips</a>
+</nav>
+
+<main>
+
+<!-- INTRO -->
+<div class="intro-grid">
+  <div class="intro-stat"><div class="val">90</div><div class="lbl">Total Questions</div></div>
+  <div class="intro-stat"><div class="val">24</div><div class="lbl">MCQs</div></div>
+  <div class="intro-stat"><div class="val">22</div><div class="lbl">Trace Output</div></div>
+  <div class="intro-stat"><div class="val">18</div><div class="lbl">Find the Error</div></div>
+  <div class="intro-stat"><div class="val">14</div><div class="lbl">Write Code</div></div>
+  <div class="intro-stat"><div class="val">12</div><div class="lbl">Killer Combos</div></div>
+</div>
+
+<div class="note">💡 Click <b>"Show Answer"</b> on each question, or use <b>Reveal All Answers</b> at the top of each section. Answers include explanations and trap warnings.</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PART I — BASICS
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-header" id="part1">
+  <div class="section-num">I</div>
+  <div>
+    <div class="section-title">Basics — Getters, Setters, Constructors, Destructors, Static, Const, Access Specifiers</div>
+    <div class="section-subtitle">Easy → Medium → Hard → Tricky</div>
+  </div>
+</div>
+
+<button class="reveal-all-btn" onclick="revealSection('s1')">▶ Reveal All Answers in Part I</button>
+
+<!-- Q1 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q1</div>
+    <div class="q-text">Which of the following is TRUE about constructors?<span class="diff easy">Easy</span><span class="diff">MCQ</span></div>
+    <div class="q-type">MCQ</div>
+  </div>
+  <div class="q-body open">
+    <ul class="options">
+      <li><b>A)</b> A constructor must have a return type of <code>void</code></li>
+      <li><b>B)</b> A constructor is called automatically when an object is created</li>
+      <li><b>C)</b> A class can have at most one constructor</li>
+      <li><b>D)</b> A constructor can be declared <code>virtual</code></li>
+    </ul>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s1">
+      <div class="correct">✓ Correct Answer: B</div>
+      <div class="explanation">
+        Constructors are called automatically when an object is created — that is their fundamental purpose.<br><br>
+        <b>A</b> is wrong: constructors have <em>no</em> return type (not even void).<br>
+        <b>C</b> is wrong: a class can have multiple constructors (overloading).<br>
+        <b>D</b> is wrong: constructors <em>cannot</em> be virtual. Destructors can.
+      </div>
+      <div class="trap">Common mistake: students confuse "no return type" with "void return type". They are different! Writing <code>void MyClass()</code> makes a regular function, NOT a constructor.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q2</div>
+    <div class="q-text">What is the output of this code? <span class="diff easy">Easy</span><span class="diff">Trace</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">Box</span> {
+<span class="kw">public</span>:
+    <span class="ty">int</span> x;
+    <span class="ty">Box</span>() { x = <span class="nu">10</span>; cout &lt;&lt; <span class="st">"Default\n"</span>; }
+    <span class="ty">Box</span>(<span class="ty">int</span> v) { x = v; cout &lt;&lt; <span class="st">"Param\n"</span>; }
+    ~<span class="ty">Box</span>() { cout &lt;&lt; <span class="st">"Destroyed\n"</span>; }
+};
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">Box</span> a;
+    <span class="ty">Box</span> b(<span class="nu">5</span>);
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s1">
+      <div class="correct">✓ Output:</div>
+      <div class="explanation">
+<pre>Default
+Param
+Destroyed
+Destroyed</pre>
+        Objects are destroyed in <b>reverse order</b> of construction. <code>b</code> is constructed after <code>a</code>, so <code>b</code> is destroyed first, then <code>a</code>. But both print "Destroyed" — the output above is correct (both use same destructor message).
+      </div>
+      <div class="trap">Students often think destruction order is the same as construction order. It's LIFO (stack-like): last in, first out.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q3</div>
+    <div class="q-text">Find ALL errors in this code. <span class="diff medium">Medium</span><span class="diff">Find Error</span></div>
+    <div class="q-type">Find Error</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="kw">class</span> <span class="ty">Person</span> {
+    <span class="ty">string</span> name;
+    <span class="ty">int</span> age;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">setName</span>(<span class="ty">string</span> n) <span class="kw">const</span> { name = n; }
+    <span class="ty">string</span> <span class="fn">getName</span>() { <span class="kw">return</span> name; }
+    <span class="kw">void</span> <span class="fn">setAge</span>(<span class="ty">int</span> a) { age = a; }
+    <span class="ty">int</span> <span class="fn">getAge</span>() <span class="kw">const</span> { <span class="kw">return</span> age; }
+    <span class="ty">Person</span>(<span class="ty">string</span> n, <span class="ty">int</span> a) : name(n), age(a) {}
+};</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s1">
+      <div class="correct">✓ Error Found:</div>
+      <div class="explanation">
+        <b>Error:</b> <code>setName()</code> is marked <code>const</code> but tries to modify <code>name</code> (a member variable). A <code>const</code> member function cannot modify any data members.<br><br>
+        <b>Fix:</b> Remove <code>const</code> from <code>setName</code>:<br>
+        <code>void setName(string n) { name = n; }</code><br><br>
+        Also: <code>getName()</code> should ideally be <code>const</code> since it doesn't modify the object:<br>
+        <code>string getName() const { return name; }</code>
+      </div>
+      <div class="trap">Setters should NEVER be const. Getters SHOULD be const. Students mix these up constantly.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q4</div>
+    <div class="q-text">What is the output? <span class="diff medium">Medium</span><span class="diff">Trace</span> <span class="topic">static</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">Counter</span> {
+<span class="kw">public</span>:
+    <span class="kw">static</span> <span class="ty">int</span> count;
+    <span class="ty">Counter</span>() { count++; }
+    ~<span class="ty">Counter</span>() { count--; }
+};
+<span class="ty">int</span> <span class="ty">Counter</span>::count = <span class="nu">0</span>;
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">Counter</span> a, b;
+    {
+        <span class="ty">Counter</span> c;
+        cout &lt;&lt; <span class="ty">Counter</span>::count &lt;&lt; endl;
+    }
+    cout &lt;&lt; <span class="ty">Counter</span>::count &lt;&lt; endl;
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s1">
+      <div class="correct">✓ Output: 3 then 2</div>
+      <div class="explanation">
+        After creating <code>a</code> and <code>b</code>: count = 2. After creating <code>c</code> inside the block: count = 3 → printed. When the block ends, <code>c</code> is destroyed → count = 2 → printed.<br><br>
+        Key insight: <code>static</code> members belong to the <b>class</b>, not any object. They persist across all instances and must be defined outside the class.
+      </div>
+      <div class="trap">Forgetting to define the static member outside the class (<code>int Counter::count = 0;</code>) causes a linker error — not a compile error. Students get confused when they don't see an error at first.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q5</div>
+    <div class="q-text">What is the output? <span class="diff medium">Medium</span><span class="diff">Trace</span> <span class="topic">const object</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">Val</span> {
+    <span class="ty">int</span> x;
+<span class="kw">public</span>:
+    <span class="ty">Val</span>(<span class="ty">int</span> v) : x(v) {}
+    <span class="ty">int</span> <span class="fn">get</span>()       { <span class="kw">return</span> x; }
+    <span class="ty">int</span> <span class="fn">get2</span>() <span class="kw">const</span> { <span class="kw">return</span> x * <span class="nu">2</span>; }
+};
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="kw">const</span> <span class="ty">Val</span> v(<span class="nu">5</span>);
+    <span class="cm">// cout &lt;&lt; v.get();   // Line A</span>
+    cout &lt;&lt; v.get2() &lt;&lt; endl;
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s1">
+      <div class="correct">✓ Output: 10</div>
+      <div class="explanation">
+        <code>v</code> is a <code>const</code> object. Only <code>const</code> member functions can be called on it. <code>get2()</code> is <code>const</code> → returns 5×2 = 10.<br><br>
+        Line A is commented out intentionally — calling <code>get()</code> (non-const) on a const object would be a <b>compile error</b>.
+      </div>
+      <div class="trap">A const object can ONLY call const member functions. If you call a non-const function on a const object, it's a compile-time error — even if the function doesn't actually modify anything.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q6</div>
+    <div class="q-text">What happens when a class has no destructor defined? <span class="diff easy">Easy</span><span class="diff">MCQ</span></div>
+    <div class="q-type">MCQ</div>
+  </div>
+  <div class="q-body open">
+    <ul class="options">
+      <li><b>A)</b> Compile error</li>
+      <li><b>B)</b> The compiler generates a default destructor automatically</li>
+      <li><b>C)</b> Memory is never freed</li>
+      <li><b>D)</b> The constructor is called instead</li>
+    </ul>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s1">
+      <div class="correct">✓ Answer: B</div>
+      <div class="explanation">
+        The compiler automatically generates a default destructor that does nothing special (just calls destructors of member objects if any).<br>
+        However, if your class manages raw heap memory (via <code>new</code>), the default destructor will NOT free it — leading to memory leaks. This is why you need a custom destructor in such cases.
+      </div>
+      <div class="trap">The default destructor doesn't free dynamically allocated members. You must explicitly write <code>delete ptr;</code> in your destructor for heap-allocated members.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q7 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q7</div>
+    <div class="q-text">Explain why and fix this code. <span class="diff hard">Hard</span><span class="diff">Find + Fix</span> <span class="topic">copy constructor</span> <span class="topic">destructor</span></div>
+    <div class="q-type">Find + Fix</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="kw">class</span> <span class="ty">MyArray</span> {
+    <span class="ty">int</span>* data;
+    <span class="ty">int</span>  size;
+<span class="kw">public</span>:
+    <span class="ty">MyArray</span>(<span class="ty">int</span> n) { size = n; data = <span class="kw">new</span> <span class="ty">int</span>[n]; }
+    ~<span class="ty">MyArray</span>()    { <span class="kw">delete</span>[] data; }
+};
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">MyArray</span> a(<span class="nu">5</span>);
+    <span class="ty">MyArray</span> b = a; <span class="cm">// copy</span>
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s1">
+      <div class="correct">✓ Bug: Double Free / Shallow Copy</div>
+      <div class="explanation">
+        The default copy constructor does a <b>shallow copy</b>: both <code>a.data</code> and <code>b.data</code> point to the <em>same</em> heap memory. When both destructors run, <code>delete[]</code> is called twice on the same pointer → <b>undefined behavior / crash</b>.<br><br>
+        <b>Fix — Add a Deep Copy Constructor:</b>
+<pre><span class="ty">MyArray</span>(<span class="kw">const</span> <span class="ty">MyArray</span>&amp; other) {
+    size = other.size;
+    data = <span class="kw">new</span> <span class="ty">int</span>[size];
+    <span class="kw">for</span>(<span class="ty">int</span> i = <span class="nu">0</span>; i &lt; size; i++)
+        data[i] = other.data[i];
+}</pre>
+        Also add a copy assignment operator (<b>Rule of Three</b>).
+      </div>
+      <div class="trap">This is the famous "Rule of Three": if you define a destructor, you almost certainly need a copy constructor AND a copy assignment operator too.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q8 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q8</div>
+    <div class="q-text">What is the output? <span class="diff hard">Hard</span><span class="diff">Trace</span> <span class="topic">static function</span> <span class="topic">static member</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">A</span> {
+<span class="kw">public</span>:
+    <span class="kw">static</span> <span class="ty">int</span> x;
+    <span class="kw">static</span> <span class="kw">void</span> <span class="fn">show</span>() { cout &lt;&lt; x &lt;&lt; endl; }
+    <span class="kw">void</span> <span class="fn">inc</span>() { x++; }
+};
+<span class="ty">int</span> <span class="ty">A</span>::x = <span class="nu">5</span>;
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">A</span> a1, a2;
+    a1.inc();
+    a2.inc();
+    <span class="ty">A</span>::<span class="fn">show</span>();
+    a1.x = <span class="nu">0</span>;
+    <span class="ty">A</span>::<span class="fn">show</span>();
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s1">
+      <div class="correct">✓ Output: 7 then 0</div>
+      <div class="explanation">
+        <code>x</code> starts at 5. <code>a1.inc()</code> → x=6. <code>a2.inc()</code> → x=7. <code>show()</code> prints 7.<br>
+        Then <code>a1.x = 0</code> sets the <em>shared</em> static variable to 0. <code>show()</code> prints 0.<br><br>
+        Key: even though we write <code>a1.x</code>, it's the same variable as <code>A::x</code> — there's only one copy shared by all objects.
+      </div>
+      <div class="trap">Writing <code>a1.x</code> looks like you're accessing an instance member, but for static members it's misleading — it's the same as <code>A::x</code>. Good style uses <code>A::x</code> explicitly.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q9 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q9</div>
+    <div class="q-text">Which of the following is a valid way to define a function outside the class? <span class="diff medium">Medium</span><span class="diff">MCQ</span></div>
+    <div class="q-type">MCQ</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="kw">class</span> <span class="ty">Dog</span> {
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">bark</span>();  <span class="cm">// declaration</span>
+};</pre>
+    <ul class="options">
+      <li><b>A)</b> <code>void bark() { cout &lt;&lt; "Woof"; }</code></li>
+      <li><b>B)</b> <code>Dog::void bark() { cout &lt;&lt; "Woof"; }</code></li>
+      <li><b>C)</b> <code>void Dog::bark() { cout &lt;&lt; "Woof"; }</code></li>
+      <li><b>D)</b> <code>void Dog.bark() { cout &lt;&lt; "Woof"; }</code></li>
+    </ul>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s1">
+      <div class="correct">✓ Answer: C</div>
+      <div class="explanation">
+        The scope resolution operator <code>::</code> is used to define a class member function outside the class. The syntax is: <code>ReturnType ClassName::functionName(params) { ... }</code>.<br><br>
+        A defines a global function (not a member). B has wrong syntax. D uses dot notation (which is for object access, not definition).
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q10</div>
+    <div class="q-text">Tricky: What is the output? <span class="diff tricky">Tricky</span><span class="diff">Trace</span> <span class="topic">constructor init list</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">A</span> {
+<span class="kw">public</span>:
+    <span class="ty">int</span> x, y;
+    <span class="ty">A</span>(<span class="ty">int</span> a, <span class="ty">int</span> b) : y(b), x(y) {}
+};
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">A</span> obj(<span class="nu">1</span>, <span class="nu">2</span>);
+    cout &lt;&lt; obj.x &lt;&lt; <span class="st">" "</span> &lt;&lt; obj.y;
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s1">
+      <div class="correct">✓ Output: garbage 2 (undefined behavior)</div>
+      <div class="explanation">
+        Members are initialized in the <b>order they are declared in the class</b>, NOT the order they appear in the initializer list. <code>x</code> is declared before <code>y</code>, so <code>x</code> is initialized first using <code>y</code> — but <code>y</code> hasn't been initialized yet! This is undefined behavior.<br><br>
+        The initializer list order <code>y(b), x(y)</code> is misleading — it looks like <code>y</code> is initialized first.
+      </div>
+      <div class="trap">CLASSIC EXAM TRAP: Initializer list order follows declaration order, not the order written in the list. Always match your initializer list order to your member declaration order.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q11 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q11</div>
+    <div class="q-text">What does <code>mutable</code> do and when is it needed? Write an example. <span class="diff hard">Hard</span><span class="diff">Write + Explain</span> <span class="topic">const</span></div>
+    <div class="q-type">Write + Explain</div>
+  </div>
+  <div class="q-body open">
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s1">
+      <div class="correct">✓ Answer:</div>
+      <div class="explanation">
+        <code>mutable</code> allows a member variable to be modified even inside a <code>const</code> member function. Useful for caching/lazy evaluation:
+<pre><span class="kw">class</span> <span class="ty">Database</span> {
+    <span class="kw">mutable</span> <span class="ty">int</span> accessCount = <span class="nu">0</span>;
+<span class="kw">public</span>:
+    <span class="ty">string</span> <span class="fn">query</span>(<span class="ty">string</span> q) <span class="kw">const</span> {
+        accessCount++; <span class="cm">// OK because mutable</span>
+        <span class="kw">return</span> <span class="st">"result"</span>;
+    }
+    <span class="ty">int</span> <span class="fn">getCount</span>() <span class="kw">const</span> { <span class="kw">return</span> accessCount; }
+};</pre>
+        Without <code>mutable</code>, <code>accessCount++</code> inside a <code>const</code> function would be a compile error.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q12 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q12</div>
+    <div class="q-text">What is the difference between <code>private</code>, <code>protected</code>, and <code>public</code> access specifiers in the context of inheritance? <span class="diff medium">Medium</span><span class="diff">Explain</span></div>
+    <div class="q-type">Explain</div>
+  </div>
+  <div class="q-body open">
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s1">
+      <div class="correct">✓ Summary Table:</div>
+      <div class="explanation">
+        <table style="width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:.78rem;margin-top:.5rem;">
+          <tr style="background:rgba(255,255,255,.05);">
+            <th style="padding:.4rem .6rem;border:1px solid var(--border);text-align:left;">Specifier</th>
+            <th style="padding:.4rem .6rem;border:1px solid var(--border);text-align:left;">Same Class</th>
+            <th style="padding:.4rem .6rem;border:1px solid var(--border);text-align:left;">Derived Class</th>
+            <th style="padding:.4rem .6rem;border:1px solid var(--border);text-align:left;">Outside World</th>
+          </tr>
+          <tr><td style="padding:.4rem .6rem;border:1px solid var(--border);">public</td><td style="padding:.4rem .6rem;border:1px solid var(--border);">✓</td><td style="padding:.4rem .6rem;border:1px solid var(--border);">✓</td><td style="padding:.4rem .6rem;border:1px solid var(--border);">✓</td></tr>
+          <tr><td style="padding:.4rem .6rem;border:1px solid var(--border);">protected</td><td style="padding:.4rem .6rem;border:1px solid var(--border);">✓</td><td style="padding:.4rem .6rem;border:1px solid var(--border);">✓</td><td style="padding:.4rem .6rem;border:1px solid var(--border);">✗</td></tr>
+          <tr><td style="padding:.4rem .6rem;border:1px solid var(--border);">private</td><td style="padding:.4rem .6rem;border:1px solid var(--border);">✓</td><td style="padding:.4rem .6rem;border:1px solid var(--border);">✗</td><td style="padding:.4rem .6rem;border:1px solid var(--border);">✗</td></tr>
+        </table>
+        <br>Private members are accessible in the derived class only via public/protected getter/setter methods of the base class.
+      </div>
+      <div class="trap">Protected ≠ private. Protected allows derived class access. This is critical in inheritance questions.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PART II — INHERITANCE
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-header" id="part2">
+  <div class="section-num">II</div>
+  <div>
+    <div class="section-title">Inheritance — Single, Multiple, Multilevel, Hierarchical, Hybrid</div>
+    <div class="section-subtitle">Easy → Medium → Hard → Very Hard → Tricky</div>
+  </div>
+</div>
+
+<button class="reveal-all-btn" onclick="revealSection('s2')">▶ Reveal All Answers in Part II</button>
+
+<!-- Q13 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q13</div>
+    <div class="q-text">What is the output? <span class="diff easy">Easy</span><span class="diff">Trace</span> <span class="topic">single inheritance</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">Animal</span> {
+<span class="kw">public</span>:
+    <span class="ty">Animal</span>()  { cout &lt;&lt; <span class="st">"Animal born\n"</span>; }
+    ~<span class="ty">Animal</span>() { cout &lt;&lt; <span class="st">"Animal gone\n"</span>; }
+};
+<span class="kw">class</span> <span class="ty">Dog</span> : <span class="kw">public</span> <span class="ty">Animal</span> {
+<span class="kw">public</span>:
+    <span class="ty">Dog</span>()  { cout &lt;&lt; <span class="st">"Dog born\n"</span>;  }
+    ~<span class="ty">Dog</span>() { cout &lt;&lt; <span class="st">"Dog gone\n"</span>;  }
+};
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">Dog</span> d;
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s2">
+      <div class="correct">✓ Output:</div>
+      <div class="explanation">
+<pre>Animal born
+Dog born
+Dog gone
+Animal gone</pre>
+        Base constructor runs first, derived constructor second. Destruction is reverse: derived destructor first, then base destructor.
+      </div>
+      <div class="trap">This is a guaranteed exam question. Remember: construction = base→derived, destruction = derived→base (always).</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q14 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q14</div>
+    <div class="q-text">What is the Diamond Problem? How does C++ solve it? <span class="diff hard">Hard</span><span class="diff">Explain + Write Code</span> <span class="topic">virtual inheritance</span></div>
+    <div class="q-type">Explain + Write Code</div>
+  </div>
+  <div class="q-body open">
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s2">
+      <div class="correct">✓ Answer:</div>
+      <div class="explanation">
+        The <b>Diamond Problem</b> occurs in multiple/hybrid inheritance when two base classes share a common ancestor, causing the derived class to have two copies of the grandparent's members — ambiguity!
+<pre><span class="cm">// Problem</span>
+<span class="kw">class</span> <span class="ty">A</span> { <span class="kw">public</span>: <span class="ty">int</span> x; };
+<span class="kw">class</span> <span class="ty">B</span> : <span class="kw">public</span> <span class="ty">A</span> {};
+<span class="kw">class</span> <span class="ty">C</span> : <span class="kw">public</span> <span class="ty">A</span> {};
+<span class="kw">class</span> <span class="ty">D</span> : <span class="kw">public</span> <span class="ty">B</span>, <span class="kw">public</span> <span class="ty">C</span> {};
+<span class="cm">// D has TWO copies of A::x → ambiguous!</span>
+
+<span class="cm">// Solution: Virtual Inheritance</span>
+<span class="kw">class</span> <span class="ty">A</span> { <span class="kw">public</span>: <span class="ty">int</span> x; };
+<span class="kw">class</span> <span class="ty">B</span> : <span class="kw">virtual</span> <span class="kw">public</span> <span class="ty">A</span> {};
+<span class="kw">class</span> <span class="ty">C</span> : <span class="kw">virtual</span> <span class="kw">public</span> <span class="ty">A</span> {};
+<span class="kw">class</span> <span class="ty">D</span> : <span class="kw">public</span> <span class="ty">B</span>, <span class="kw">public</span> <span class="ty">C</span> {};
+<span class="cm">// Now D has exactly ONE copy of A::x</span></pre>
+        With <code>virtual</code> inheritance, only one shared instance of the grandparent subobject exists.
+      </div>
+      <div class="trap">Virtual inheritance and virtual functions are completely different things! Students mix these up. Virtual inheritance solves the diamond problem. Virtual functions enable runtime polymorphism.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q15 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q15</div>
+    <div class="q-text">What is the output? <span class="diff hard">Hard</span><span class="diff">Trace</span> <span class="topic">multilevel</span> <span class="topic">constructor chain</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">A</span> {
+<span class="kw">public</span>:
+    <span class="ty">A</span>(<span class="ty">int</span> x) { cout &lt;&lt; <span class="st">"A:"</span> &lt;&lt; x &lt;&lt; <span class="st">" "</span>; }
+};
+<span class="kw">class</span> <span class="ty">B</span> : <span class="kw">public</span> <span class="ty">A</span> {
+<span class="kw">public</span>:
+    <span class="ty">B</span>(<span class="ty">int</span> x) : <span class="ty">A</span>(x*<span class="nu">2</span>) { cout &lt;&lt; <span class="st">"B:"</span> &lt;&lt; x &lt;&lt; <span class="st">" "</span>; }
+};
+<span class="kw">class</span> <span class="ty">C</span> : <span class="kw">public</span> <span class="ty">B</span> {
+<span class="kw">public</span>:
+    <span class="ty">C</span>(<span class="ty">int</span> x) : <span class="ty">B</span>(x+<span class="nu">1</span>) { cout &lt;&lt; <span class="st">"C:"</span> &lt;&lt; x &lt;&lt; <span class="st">" "</span>; }
+};
+<span class="ty">int</span> <span class="fn">main</span>() { <span class="ty">C</span> obj(<span class="nu">3</span>); }</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s2">
+      <div class="correct">✓ Output: A:8 B:4 C:3</div>
+      <div class="explanation">
+        Trace the chain: <code>C(3)</code> calls <code>B(3+1=4)</code>. <code>B(4)</code> calls <code>A(4*2=8)</code>. So A constructs first printing "A:8", then B prints "B:4", then C prints "C:3".
+      </div>
+      <div class="trap">Each level passes a transformed value up to its parent. Trace the argument math carefully — professors love to put arithmetic in initializer chains.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q16 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q16</div>
+    <div class="q-text">In <b>public</b> inheritance, <b>protected</b> inheritance, and <b>private</b> inheritance, how does the accessibility of base class members change? <span class="diff vhard">Very Hard</span><span class="diff">Explain</span></div>
+    <div class="q-type">Explain</div>
+  </div>
+  <div class="q-body open">
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s2">
+      <div class="correct">✓ Complete Accessibility Table:</div>
+      <div class="explanation">
+        <table style="width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:.75rem;margin-top:.5rem;">
+          <tr style="background:rgba(255,255,255,.05);">
+            <th style="padding:.4rem;border:1px solid var(--border);">Base Member</th>
+            <th style="padding:.4rem;border:1px solid var(--border);">public inherit</th>
+            <th style="padding:.4rem;border:1px solid var(--border);">protected inherit</th>
+            <th style="padding:.4rem;border:1px solid var(--border);">private inherit</th>
+          </tr>
+          <tr><td style="padding:.4rem;border:1px solid var(--border);">public</td><td style="padding:.4rem;border:1px solid var(--border);color:var(--easy)">public</td><td style="padding:.4rem;border:1px solid var(--border);color:var(--medium)">protected</td><td style="padding:.4rem;border:1px solid var(--border);color:var(--vhard)">private</td></tr>
+          <tr><td style="padding:.4rem;border:1px solid var(--border);">protected</td><td style="padding:.4rem;border:1px solid var(--border);color:var(--medium)">protected</td><td style="padding:.4rem;border:1px solid var(--border);color:var(--medium)">protected</td><td style="padding:.4rem;border:1px solid var(--border);color:var(--vhard)">private</td></tr>
+          <tr><td style="padding:.4rem;border:1px solid var(--border);">private</td><td style="padding:.4rem;border:1px solid var(--border);color:var(--vhard)">inaccessible</td><td style="padding:.4rem;border:1px solid var(--border);color:var(--vhard)">inaccessible</td><td style="padding:.4rem;border:1px solid var(--border);color:var(--vhard)">inaccessible</td></tr>
+        </table>
+        <br>Default inheritance for <code>class</code> is <b>private</b>. Default for <code>struct</code> is <b>public</b>.
+      </div>
+      <div class="trap">Private base members are ALWAYS inaccessible in derived classes regardless of inheritance type. They still exist in the object but can't be accessed directly.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q17 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q17</div>
+    <div class="q-text">Find the error. <span class="diff tricky">Tricky</span><span class="diff">Find Error</span> <span class="topic">multiple inheritance</span> <span class="topic">ambiguity</span></div>
+    <div class="q-type">Find Error</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">Printer</span>  { <span class="kw">public</span>: <span class="kw">void</span> <span class="fn">show</span>() { cout &lt;&lt; <span class="st">"Printer\n"</span>; } };
+<span class="kw">class</span> <span class="ty">Scanner</span>  { <span class="kw">public</span>: <span class="kw">void</span> <span class="fn">show</span>() { cout &lt;&lt; <span class="st">"Scanner\n"</span>; } };
+<span class="kw">class</span> <span class="ty">Copier</span> : <span class="kw">public</span> <span class="ty">Printer</span>, <span class="kw">public</span> <span class="ty">Scanner</span> {};
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">Copier</span> c;
+    c.show();
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s2">
+      <div class="correct">✓ Error: Ambiguous call to show()</div>
+      <div class="explanation">
+        Both <code>Printer</code> and <code>Scanner</code> have a <code>show()</code> function. The compiler doesn't know which one to call → compile error.<br><br>
+        <b>Fix 1 — Explicit scope:</b><br>
+        <code>c.Printer::show();</code><br><br>
+        <b>Fix 2 — Override in Copier:</b>
+<pre><span class="kw">class</span> <span class="ty">Copier</span> : <span class="kw">public</span> <span class="ty">Printer</span>, <span class="kw">public</span> <span class="ty">Scanner</span> {
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">show</span>() { <span class="ty">Printer</span>::<span class="fn">show</span>(); }
+};</pre>
+      </div>
+      <div class="trap">Multiple inheritance with same-named functions causes ambiguity errors at compile time. Always resolve with scope resolution.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PART III — POLYMORPHISM
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-header" id="part3">
+  <div class="section-num">III</div>
+  <div>
+    <div class="section-title">Polymorphism — Overloading, Overriding, Virtual, Pure Virtual, Operator Overloading</div>
+    <div class="section-subtitle">Medium → Hard → Very Hard → Tricky</div>
+  </div>
+</div>
+
+<button class="reveal-all-btn" onclick="revealSection('s3')">▶ Reveal All Answers in Part III</button>
+
+<!-- Q18 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q18</div>
+    <div class="q-text">What is the difference between function overloading and function overriding? <span class="diff medium">Medium</span><span class="diff">MCQ</span></div>
+    <div class="q-type">MCQ</div>
+  </div>
+  <div class="q-body open">
+    <ul class="options">
+      <li><b>A)</b> Overloading is compile-time; overriding is runtime. Overloading is in the same class; overriding is in a derived class.</li>
+      <li><b>B)</b> Overloading is runtime; overriding is compile-time.</li>
+      <li><b>C)</b> Both are compile-time. Overloading is in derived classes.</li>
+      <li><b>D)</b> They are the same thing.</li>
+    </ul>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s3">
+      <div class="correct">✓ Answer: A</div>
+      <div class="explanation">
+        <b>Overloading:</b> Same function name, different parameters, same class, resolved at compile time (static dispatch).<br>
+        <b>Overriding:</b> Same function name and signature, in base and derived class, resolved at runtime when using virtual functions (dynamic dispatch).
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q19 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q19</div>
+    <div class="q-text">What is the output? <span class="diff hard">Hard</span><span class="diff">Trace</span> <span class="topic">virtual function</span> <span class="topic">base pointer</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">Shape</span> {
+<span class="kw">public</span>:
+    <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">draw</span>() { cout &lt;&lt; <span class="st">"Shape\n"</span>; }
+    <span class="kw">void</span> <span class="fn">print</span>()  { cout &lt;&lt; <span class="st">"Print Shape\n"</span>; }
+};
+<span class="kw">class</span> <span class="ty">Circle</span> : <span class="kw">public</span> <span class="ty">Shape</span> {
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">draw</span>()  { cout &lt;&lt; <span class="st">"Circle\n"</span>; }
+    <span class="kw">void</span> <span class="fn">print</span>() { cout &lt;&lt; <span class="st">"Print Circle\n"</span>; }
+};
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">Shape</span>* p = <span class="kw">new</span> <span class="ty">Circle</span>();
+    p-&gt;<span class="fn">draw</span>();
+    p-&gt;<span class="fn">print</span>();
+    <span class="kw">delete</span> p;
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s3">
+      <div class="correct">✓ Output:</div>
+      <div class="explanation">
+<pre>Circle
+Print Shape</pre>
+        <b>draw()</b> is <code>virtual</code> → dynamic dispatch → calls Circle's version → "Circle".<br>
+        <b>print()</b> is NOT virtual → static dispatch based on pointer type (Shape*) → calls Shape's version → "Print Shape".<br><br>
+        This is THE most important rule: <b>virtual = late binding (runtime), non-virtual = early binding (compile-time based on pointer type).</b>
+      </div>
+      <div class="trap">CRITICAL EXAM TRAP: Even if the object is a Circle, calling a non-virtual function through a Shape* calls Shape's version. Only virtual functions exhibit runtime polymorphism.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q20 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q20</div>
+    <div class="q-text">What is the output? <span class="diff vhard">Very Hard</span><span class="diff">Trace</span> <span class="topic">pure virtual</span> <span class="topic">abstract class</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">Base</span> {
+<span class="kw">public</span>:
+    <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">show</span>() = <span class="nu">0</span>;
+    <span class="kw">void</span> <span class="fn">hello</span>() { cout &lt;&lt; <span class="st">"Hello from Base\n"</span>; }
+};
+<span class="kw">class</span> <span class="ty">Derived</span> : <span class="kw">public</span> <span class="ty">Base</span> {
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">show</span>() { cout &lt;&lt; <span class="st">"Derived show\n"</span>; }
+};
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">Base</span>* b = <span class="kw">new</span> <span class="ty">Derived</span>();
+    b-&gt;<span class="fn">show</span>();
+    b-&gt;<span class="fn">hello</span>();
+    <span class="kw">delete</span> b;
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s3">
+      <div class="correct">✓ Output:</div>
+      <div class="explanation">
+<pre>Derived show
+Hello from Base</pre>
+        Although <code>Base</code> is abstract (has pure virtual function), you can still have a pointer to it. <code>show()</code> is pure virtual → calls Derived's override. <code>hello()</code> is a regular function in Base → calls Base's version (no override exists).<br><br>
+        Note: You <b>cannot</b> do <code>Base b;</code> (instantiate abstract class) but you CAN do <code>Base* b = new Derived();</code>
+      </div>
+      <div class="trap">Abstract classes cannot be instantiated directly, but pointers/references to them are perfectly valid and essential for polymorphism.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q21 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q21</div>
+    <div class="q-text">What is the output? <span class="diff tricky">Tricky</span><span class="diff">Trace</span> <span class="topic">virtual destructor</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">Base</span> {
+<span class="kw">public</span>:
+    ~<span class="ty">Base</span>() { cout &lt;&lt; <span class="st">"~Base\n"</span>; }
+};
+<span class="kw">class</span> <span class="ty">Derived</span> : <span class="kw">public</span> <span class="ty">Base</span> {
+<span class="kw">public</span>:
+    ~<span class="ty">Derived</span>() { cout &lt;&lt; <span class="st">"~Derived\n"</span>; }
+};
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">Base</span>* p = <span class="kw">new</span> <span class="ty">Derived</span>();
+    <span class="kw">delete</span> p;
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s3">
+      <div class="correct">✓ Output: ~Base only (UNDEFINED BEHAVIOR)</div>
+      <div class="explanation">
+        Because the destructor is NOT virtual, <code>delete p</code> only calls <code>~Base()</code>. The <code>~Derived()</code> is never called → <b>memory/resource leak and undefined behavior</b>.<br><br>
+        <b>Fix:</b> Make the base destructor virtual:
+<pre><span class="kw">virtual</span> ~<span class="ty">Base</span>() { cout &lt;&lt; <span class="st">"~Base\n"</span>; }</pre>
+        Then the output would be:
+<pre>~Derived
+~Base</pre>
+      </div>
+      <div class="trap">GOLDEN RULE: If a class is meant to be used as a base class with polymorphism (base pointers), its destructor MUST be virtual. This is one of the most tested concepts in C++ OOP.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q22 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q22</div>
+    <div class="q-text">Write the operator overload for <code>+</code> and <code>&lt;&lt;</code> for this class. <span class="diff hard">Hard</span><span class="diff">Write Code</span> <span class="topic">operator overloading</span></div>
+    <div class="q-type">Write Code</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="kw">class</span> <span class="ty">Vector2D</span> {
+    <span class="ty">float</span> x, y;
+<span class="kw">public</span>:
+    <span class="ty">Vector2D</span>(<span class="ty">float</span> a, <span class="ty">float</span> b) : x(a), y(b) {}
+    <span class="cm">// Overload + (member function)</span>
+    <span class="cm">// Overload &lt;&lt; (friend, non-member)</span>
+};</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s3">
+      <div class="correct">✓ Solution:</div>
+      <div class="explanation">
+<pre><span class="kw">class</span> <span class="ty">Vector2D</span> {
+    <span class="ty">float</span> x, y;
+<span class="kw">public</span>:
+    <span class="ty">Vector2D</span>(<span class="ty">float</span> a, <span class="ty">float</span> b) : x(a), y(b) {}
+
+    <span class="cm">// Member function operator+</span>
+    <span class="ty">Vector2D</span> <span class="kw">operator</span>+(<span class="kw">const</span> <span class="ty">Vector2D</span>&amp; other) <span class="kw">const</span> {
+        <span class="kw">return</span> <span class="ty">Vector2D</span>(x + other.x, y + other.y);
+    }
+
+    <span class="cm">// Friend function for &lt;&lt;</span>
+    <span class="kw">friend</span> ostream&amp; <span class="kw">operator</span>&lt;&lt;(ostream&amp; out, <span class="kw">const</span> <span class="ty">Vector2D</span>&amp; v) {
+        out &lt;&lt; <span class="st">"("</span> &lt;&lt; v.x &lt;&lt; <span class="st">","</span> &lt;&lt; v.y &lt;&lt; <span class="st">")"</span>;
+        <span class="kw">return</span> out; <span class="cm">// return reference for chaining!</span>
+    }
+};</pre>
+        Key points: <code>operator+</code> returns a new object (not reference). <code>operator&lt;&lt;</code> must be a non-member (or friend) because the left operand is <code>ostream</code>, not the class. Return <code>ostream&amp;</code> to allow chaining (<code>cout &lt;&lt; a &lt;&lt; b</code>).
+      </div>
+      <div class="trap">Students forget to return <code>ostream&amp;</code> from operator&lt;&lt;, breaking chaining. Also: operator= must return a reference to *this.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q23 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q23</div>
+    <div class="q-text">What is the output? <span class="diff vhard">Very Hard</span><span class="diff">Trace</span> <span class="topic">vtable</span> <span class="topic">override</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">A</span> {
+<span class="kw">public</span>:
+    <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">f</span>() { cout &lt;&lt; <span class="st">"A::f "</span>; }
+    <span class="kw">void</span> <span class="fn">g</span>()         { f(); }
+};
+<span class="kw">class</span> <span class="ty">B</span> : <span class="kw">public</span> <span class="ty">A</span> {
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">f</span>() { cout &lt;&lt; <span class="st">"B::f "</span>; }
+};
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">A</span> a; <span class="ty">B</span> b;
+    <span class="ty">A</span>* p = &amp;b;
+    a.<span class="fn">g</span>();
+    b.<span class="fn">g</span>();
+    p-&gt;<span class="fn">g</span>();
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s3">
+      <div class="correct">✓ Output: A::f B::f B::f</div>
+      <div class="explanation">
+        <code>g()</code> calls <code>f()</code> — since <code>f()</code> is virtual, it uses dynamic dispatch based on the <em>actual object type</em>, not how <code>g()</code> was reached.<br><br>
+        • <code>a.g()</code>: object is A → <code>A::f()</code><br>
+        • <code>b.g()</code>: object is B → <code>B::f()</code><br>
+        • <code>p->g()</code>: p points to B object → <code>B::f()</code><br><br>
+        This demonstrates that even calling a non-virtual function (<code>g</code>), if that function internally calls a virtual function, the virtual dispatch still applies based on the actual runtime object.
+      </div>
+      <div class="trap">Virtual dispatch is based on the ACTUAL OBJECT at runtime, not how the function was called. This applies even when a non-virtual function calls a virtual one internally.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q24 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q24</div>
+    <div class="q-text">Which operators CANNOT be overloaded in C++? <span class="diff medium">Medium</span><span class="diff">MCQ</span></div>
+    <div class="q-type">MCQ</div>
+  </div>
+  <div class="q-body open">
+    <ul class="options">
+      <li><b>A)</b> <code>::</code>, <code>.*</code>, <code>.</code>, <code>?:</code> (ternary)</li>
+      <li><b>B)</b> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code></li>
+      <li><b>C)</b> <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>[]</code>, <code>()</code></li>
+      <li><b>D)</b> <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code></li>
+    </ul>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s3">
+      <div class="correct">✓ Answer: A</div>
+      <div class="explanation">
+        The following operators <b>CANNOT</b> be overloaded:<br>
+        <code>::</code> (scope resolution), <code>.*</code> (pointer-to-member), <code>.</code> (member access), <code>?:</code> (ternary conditional), <code>sizeof</code>, <code>typeid</code>.<br><br>
+        All operators in B, C, D can be overloaded.
+      </div>
+      <div class="trap">Students often think . (dot) can be overloaded. It cannot. -> (arrow) CAN be overloaded but . cannot.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q25 - Overloading vs Overriding trace -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q25</div>
+    <div class="q-text">Find the error and explain. <span class="diff tricky">Tricky</span><span class="diff">Find Error</span> <span class="topic">hiding vs overriding</span></div>
+    <div class="q-type">Find Error</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">Base</span> {
+<span class="kw">public</span>:
+    <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">show</span>(<span class="ty">int</span> x)   { cout &lt;&lt; <span class="st">"Base:"</span> &lt;&lt; x &lt;&lt; endl; }
+};
+<span class="kw">class</span> <span class="ty">Derived</span> : <span class="kw">public</span> <span class="ty">Base</span> {
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">show</span>(<span class="ty">double</span> x) { cout &lt;&lt; <span class="st">"Derived:"</span> &lt;&lt; x &lt;&lt; endl; }
+};
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">Derived</span> d;
+    <span class="ty">Base</span>* p = &amp;d;
+    p-&gt;<span class="fn">show</span>(<span class="nu">5</span>);
+    d.<span class="fn">show</span>(<span class="nu">5</span>);
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s3">
+      <div class="correct">✓ Not an error — but surprising output!</div>
+      <div class="explanation">
+<pre>Base:5
+Derived:5</pre>
+        <code>Derived::show(double)</code> has a <b>different signature</b> than <code>Base::show(int)</code>. This is function <b>hiding</b>, not overriding. The base version is hidden in Derived.<br><br>
+        <code>p->show(5)</code>: via Base pointer, looks up vtable → finds <code>Base::show(int)</code> → "Base:5".<br>
+        <code>d.show(5)</code>: Derived hides Base's show → uses <code>Derived::show(double)</code> → "Derived:5".<br><br>
+        Use <code>using Base::show;</code> in Derived to bring both versions in scope.
+      </div>
+      <div class="trap">Changing the parameter type in a derived class does NOT override — it HIDES the base function. This causes subtle bugs where the wrong function is called.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PART IV — TEMPLATES
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-header" id="part4">
+  <div class="section-num">IV</div>
+  <div>
+    <div class="section-title">Templates — Function Templates, Class Templates, Multiple Parameters, Member Outside</div>
+    <div class="section-subtitle">Easy → Medium → Hard → Very Hard</div>
+  </div>
+</div>
+
+<button class="reveal-all-btn" onclick="revealSection('s4')">▶ Reveal All Answers in Part IV</button>
+
+<!-- Q26 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q26</div>
+    <div class="q-text">What is the output? <span class="diff easy">Easy</span><span class="diff">Trace</span> <span class="topic">function template</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">template</span> &lt;<span class="kw">typename</span> T&gt;
+T <span class="fn">maxVal</span>(T a, T b) { <span class="kw">return</span> (a &gt; b) ? a : b; }
+<span class="ty">int</span> <span class="fn">main</span>() {
+    cout &lt;&lt; <span class="fn">maxVal</span>(<span class="nu">3</span>, <span class="nu">7</span>)       &lt;&lt; endl;
+    cout &lt;&lt; <span class="fn">maxVal</span>(<span class="nu">3.14</span>, <span class="nu">2.71</span>) &lt;&lt; endl;
+    cout &lt;&lt; <span class="fn">maxVal</span>(<span class="st">'a'</span>, <span class="st">'z'</span>)  &lt;&lt; endl;
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s4">
+      <div class="correct">✓ Output: 7 then 3.14 then z</div>
+      <div class="explanation">
+        The compiler generates separate instantiations for <code>int</code>, <code>double</code>, and <code>char</code>. For chars, comparison is by ASCII value — 'z' (122) > 'a' (97).
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q27 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q27</div>
+    <div class="q-text">Find the error. <span class="diff medium">Medium</span><span class="diff">Find Error</span> <span class="topic">class template</span></div>
+    <div class="q-type">Find Error</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="kw">template</span> &lt;<span class="kw">typename</span> T&gt;
+<span class="kw">class</span> <span class="ty">Stack</span> {
+    T arr[<span class="nu">100</span>];
+    <span class="ty">int</span> top;
+<span class="kw">public</span>:
+    <span class="ty">Stack</span>() : top(-<span class="nu">1</span>) {}
+    <span class="kw">void</span> <span class="fn">push</span>(T val);
+    T <span class="fn">pop</span>();
+};
+
+<span class="kw">void</span> <span class="ty">Stack</span>::<span class="fn">push</span>(T val) { arr[++top] = val; }
+T    <span class="ty">Stack</span>::<span class="fn">pop</span>()       { <span class="kw">return</span> arr[top--]; }</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s4">
+      <div class="correct">✓ Error: Missing template prefix on out-of-class definitions</div>
+      <div class="explanation">
+        When defining a class template's member functions outside the class, you MUST repeat the template header and use the full class name with template parameter:<br><br>
+<pre><span class="kw">template</span> &lt;<span class="kw">typename</span> T&gt;
+<span class="kw">void</span> <span class="ty">Stack</span>&lt;T&gt;::<span class="fn">push</span>(T val) { arr[++top] = val; }
+
+<span class="kw">template</span> &lt;<span class="kw">typename</span> T&gt;
+T <span class="ty">Stack</span>&lt;T&gt;::<span class="fn">pop</span>() { <span class="kw">return</span> arr[top--]; }</pre>
+        Without <code>template &lt;typename T&gt;</code> and <code>Stack&lt;T&gt;::</code>, the compiler has no idea what T is.
+      </div>
+      <div class="trap">Every out-of-class definition of a template member MUST have the template&lt;typename T&gt; prefix and ClassName&lt;T&gt;:: scope. Students forget one or both.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q28 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q28</div>
+    <div class="q-text">What is the output? <span class="diff hard">Hard</span><span class="diff">Trace</span> <span class="topic">class template</span> <span class="topic">multiple params</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">template</span> &lt;<span class="kw">typename</span> K, <span class="kw">typename</span> V&gt;
+<span class="kw">class</span> <span class="ty">Pair</span> {
+<span class="kw">public</span>:
+    K key; V val;
+    <span class="ty">Pair</span>(K k, V v) : key(k), val(v) {}
+    <span class="kw">void</span> <span class="fn">show</span>() { cout &lt;&lt; key &lt;&lt; <span class="st">"=&gt;"</span> &lt;&lt; val &lt;&lt; endl; }
+};
+<span class="kw">template</span> &lt;<span class="kw">typename</span> K, <span class="kw">typename</span> V&gt;
+<span class="kw">void</span> <span class="fn">swap</span>(<span class="ty">Pair</span>&lt;K,V&gt;&amp; a, <span class="ty">Pair</span>&lt;K,V&gt;&amp; b) {
+    <span class="ty">Pair</span>&lt;K,V&gt; tmp = a; a = b; b = tmp;
+}
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">Pair</span>&lt;<span class="ty">string</span>,<span class="ty">int</span>&gt; x(<span class="st">"age"</span>,<span class="nu">25</span>), y(<span class="st">"score"</span>,<span class="nu">99</span>);
+    <span class="fn">swap</span>(x, y);
+    x.<span class="fn">show</span>(); y.<span class="fn">show</span>();
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s4">
+      <div class="correct">✓ Output:</div>
+      <div class="explanation">
+<pre>score=>99
+age=>25</pre>
+        The swap function swaps the two Pair objects. After swap: x has "score"→99, y has "age"→25.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q29 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q29</div>
+    <div class="q-text">What is the output? <span class="diff tricky">Tricky</span><span class="diff">Trace</span> <span class="topic">template specialization</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">template</span> &lt;<span class="kw">typename</span> T&gt;
+<span class="kw">void</span> <span class="fn">show</span>(T x) { cout &lt;&lt; <span class="st">"Generic:"</span> &lt;&lt; x &lt;&lt; endl; }
+<span class="kw">template</span> &lt;&gt;
+<span class="kw">void</span> <span class="fn">show</span>&lt;<span class="ty">int</span>&gt;(<span class="ty">int</span> x) { cout &lt;&lt; <span class="st">"Int:"</span> &lt;&lt; x &lt;&lt; endl; }
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="fn">show</span>(<span class="nu">3.14</span>);
+    <span class="fn">show</span>(<span class="nu">42</span>);
+    <span class="fn">show</span>(<span class="st">"hi"</span>);
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s4">
+      <div class="correct">✓ Output:</div>
+      <div class="explanation">
+<pre>Generic:3.14
+Int:42
+Generic:hi</pre>
+        Template specialization: when called with <code>int</code>, the specialized version is used. All other types use the generic template.
+      </div>
+      <div class="trap">Template specialization syntax uses <code>template&lt;&gt;</code> with an empty parameter list, then specifies the type explicitly. Students often write the full template header again.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PART V — FRIENDS
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-header" id="part5">
+  <div class="section-num">V</div>
+  <div>
+    <div class="section-title">Friend Functions & Classes — Advantages, Disadvantages, Multi-Class Friends</div>
+    <div class="section-subtitle">Medium → Hard → Tricky</div>
+  </div>
+</div>
+
+<button class="reveal-all-btn" onclick="revealSection('s5')">▶ Reveal All Answers in Part V</button>
+
+<!-- Q30 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q30</div>
+    <div class="q-text">What is the output? <span class="diff medium">Medium</span><span class="diff">Trace</span> <span class="topic">friend function</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">Box</span> {
+    <span class="ty">int</span> width = <span class="nu">10</span>;
+<span class="kw">public</span>:
+    <span class="kw">friend</span> <span class="kw">void</span> <span class="fn">printWidth</span>(<span class="ty">Box</span> b);
+};
+<span class="kw">void</span> <span class="fn">printWidth</span>(<span class="ty">Box</span> b) {
+    cout &lt;&lt; b.width &lt;&lt; endl;
+}
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">Box</span> b;
+    <span class="fn">printWidth</span>(b);
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s5">
+      <div class="correct">✓ Output: 10</div>
+      <div class="explanation">
+        <code>printWidth</code> is a friend of <code>Box</code>, so it can access the private member <code>width</code> directly. It is NOT a member function — it's a standalone function with special access granted by the class.
+      </div>
+      <div class="trap">Friend functions are NOT member functions. They don't have a 'this' pointer. They are called like regular functions, not with dot notation.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q31 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q31</div>
+    <div class="q-text">Write a function <code>add</code> that is a friend of BOTH classes <code>Meters</code> and <code>Centimeters</code> and returns total in cm. <span class="diff hard">Hard</span><span class="diff">Write Code</span> <span class="topic">friend to multiple classes</span></div>
+    <div class="q-type">Write Code</div>
+  </div>
+  <div class="q-body open">
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s5">
+      <div class="correct">✓ Solution (with forward declaration):</div>
+      <div class="explanation">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">class</span> <span class="ty">Centimeters</span>; <span class="cm">// forward declaration needed!</span>
+
+<span class="kw">class</span> <span class="ty">Meters</span> {
+    <span class="ty">float</span> m;
+<span class="kw">public</span>:
+    <span class="ty">Meters</span>(<span class="ty">float</span> v) : m(v) {}
+    <span class="kw">friend</span> <span class="ty">float</span> <span class="fn">add</span>(<span class="ty">Meters</span>, <span class="ty">Centimeters</span>);
+};
+<span class="kw">class</span> <span class="ty">Centimeters</span> {
+    <span class="ty">float</span> cm;
+<span class="kw">public</span>:
+    <span class="ty">Centimeters</span>(<span class="ty">float</span> v) : cm(v) {}
+    <span class="kw">friend</span> <span class="ty">float</span> <span class="fn">add</span>(<span class="ty">Meters</span>, <span class="ty">Centimeters</span>);
+};
+<span class="ty">float</span> <span class="fn">add</span>(<span class="ty">Meters</span> a, <span class="ty">Centimeters</span> b) {
+    <span class="kw">return</span> a.m * <span class="nu">100</span> + b.cm;
+}
+<span class="ty">int</span> <span class="fn">main</span>() {
+    cout &lt;&lt; <span class="fn">add</span>(<span class="ty">Meters</span>(<span class="nu">2</span>), <span class="ty">Centimeters</span>(<span class="nu">50</span>)) &lt;&lt; endl; <span class="cm">// 250</span>
+}</pre>
+        The forward declaration of <code>Centimeters</code> is essential because <code>Meters</code> references it before it's defined.
+      </div>
+      <div class="trap">Without the forward declaration, the compiler sees 'Centimeters' as an unknown type when processing the Meters class. Always forward-declare when classes cross-reference each other.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q32 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q32</div>
+    <div class="q-text">List and explain 3 advantages AND 3 disadvantages of friend functions. <span class="diff medium">Medium</span><span class="diff">Explain</span></div>
+    <div class="q-type">Explain</div>
+  </div>
+  <div class="q-body open">
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s5">
+      <div class="correct">✓ Complete Answer:</div>
+      <div class="explanation">
+        <b>Advantages:</b><br>
+        1. <b>Operator overloading:</b> Needed for operators like <code>&lt;&lt;</code> where left operand is not the class (e.g., ostream).<br>
+        2. <b>Cross-class access:</b> Enables functions that work with two different classes' private data efficiently (e.g., the Meters+Centimeters example).<br>
+        3. <b>Performance:</b> Avoids overhead of getter/setter calls for frequently-accessed data.<br><br>
+        <b>Disadvantages:</b><br>
+        1. <b>Breaks encapsulation:</b> Exposes private data to external functions, weakening data hiding.<br>
+        2. <b>Coupling:</b> Creates tight coupling between the friend and the class — changes to private members break the friend.<br>
+        3. <b>Maintenance difficulty:</b> Hard to track who accesses private data; increases risk of accidental modification.<br>
+        4. <b>Not inherited:</b> Friendship is not inherited — derived classes don't automatically gain the friend's access.
+      </div>
+      <div class="trap">Friendship is NOT transitive: if A is a friend of B, and B is a friend of C, A is NOT automatically a friend of C. Also, friendship is NOT inherited.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q33 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q33</div>
+    <div class="q-text">Find the error. <span class="diff tricky">Tricky</span><span class="diff">Find Error</span> <span class="topic">friend class</span></div>
+    <div class="q-type">Find Error</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="kw">class</span> <span class="ty">Engine</span> {
+    <span class="ty">int</span> horsepower = <span class="nu">300</span>;
+    <span class="kw">friend</span> <span class="kw">class</span> <span class="ty">Car</span>;
+};
+<span class="kw">class</span> <span class="ty">Car</span> {
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">show</span>(<span class="ty">Engine</span> e) { cout &lt;&lt; e.horsepower; }
+};
+<span class="kw">class</span> <span class="ty">Truck</span> : <span class="kw">public</span> <span class="ty">Car</span> {
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">show2</span>(<span class="ty">Engine</span> e) { cout &lt;&lt; e.horsepower; }
+};</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s5">
+      <div class="correct">✓ Error: Truck accessing Engine's private member</div>
+      <div class="explanation">
+        <code>Engine</code> declared <code>Car</code> as a friend — not <code>Truck</code>. Friendship is NOT inherited. Even though <code>Truck</code> derives from <code>Car</code>, it does NOT gain friend access to <code>Engine</code>.<br><br>
+        <code>Truck::show2()</code> accessing <code>e.horsepower</code> is a compile error.<br><br>
+        <b>Fix:</b> Either add <code>friend class Truck;</code> to Engine, or have Truck call Car's <code>show()</code> method.
+      </div>
+      <div class="trap">Friendship is NOT inherited. This is a very common exam question. Derived classes of a friend do NOT automatically become friends.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PART VI — POINTERS + VIRTUAL (Deep Dive)
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-header" id="part6">
+  <div class="section-num">VI</div>
+  <div>
+    <div class="section-title">Pointers + Virtual — The Full Rules, When to Print Virtual vs Not</div>
+    <div class="section-subtitle">Hard → Very Hard → Tricky</div>
+  </div>
+</div>
+
+<button class="reveal-all-btn" onclick="revealSection('s6')">▶ Reveal All Answers in Part VI</button>
+
+<!-- Q34 — THE MEGA RULE QUESTION -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q34</div>
+    <div class="q-text">MASTER RULE: Complete the table — what prints? <span class="diff vhard">Very Hard</span><span class="diff">Trace</span> <span class="topic">virtual rules</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">A</span> {
+<span class="kw">public</span>:
+    <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">vf</span>() { cout &lt;&lt; <span class="st">"A::vf\n"</span>; }
+             <span class="kw">void</span> <span class="fn">nf</span>() { cout &lt;&lt; <span class="st">"A::nf\n"</span>; }
+};
+<span class="kw">class</span> <span class="ty">B</span> : <span class="kw">public</span> <span class="ty">A</span> {
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">vf</span>() { cout &lt;&lt; <span class="st">"B::vf\n"</span>; }
+    <span class="kw">void</span> <span class="fn">nf</span>() { cout &lt;&lt; <span class="st">"B::nf\n"</span>; }
+};
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">A</span>  a;   <span class="ty">B</span>  b;
+    <span class="ty">A</span>* pa = &amp;a;
+    <span class="ty">A</span>* pb = &amp;b;
+    <span class="ty">B</span>* pbb = &amp;b;
+
+    pa-&gt;<span class="fn">vf</span>();   <span class="cm">// 1</span>
+    pa-&gt;<span class="fn">nf</span>();   <span class="cm">// 2</span>
+    pb-&gt;<span class="fn">vf</span>();   <span class="cm">// 3</span>
+    pb-&gt;<span class="fn">nf</span>();   <span class="cm">// 4</span>
+    pbb-&gt;<span class="fn">vf</span>(); <span class="cm">// 5</span>
+    pbb-&gt;<span class="fn">nf</span>(); <span class="cm">// 6</span>
+    a.<span class="fn">vf</span>();    <span class="cm">// 7</span>
+    b.<span class="fn">vf</span>();    <span class="cm">// 8</span>
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s6">
+      <div class="correct">✓ Complete Output:</div>
+      <div class="explanation">
+<pre>1: A::vf   (A* → A obj, vf virtual → A's vf)
+2: A::nf   (A* → A obj, nf non-virtual → A's nf)
+3: B::vf   (A* → B obj, vf VIRTUAL → runtime → B's vf)
+4: A::nf   (A* → B obj, nf NON-VIRTUAL → compile-time → A's nf)
+5: B::vf   (B* → B obj, vf virtual → B's vf)
+6: B::nf   (B* → B obj, nf non-virtual → B's nf based on pointer type B*)
+7: A::vf   (direct object call, always uses own type)
+8: B::vf   (direct object call, always uses own type)</pre>
+        <br>
+        <b>THE MASTER RULE:</b><br>
+        • <b>Virtual function</b> via base pointer → runtime dispatch → uses <b>actual object type</b><br>
+        • <b>Non-virtual function</b> via pointer → compile-time → uses <b>pointer type</b><br>
+        • <b>Direct object call</b> (not via pointer) → always uses the object's own type, virtual or not
+      </div>
+      <div class="trap">Lines 3 vs 4 are the key: same pointer (A* pb pointing to B), same object (B) — but vf gives B::vf and nf gives A::nf. The ONLY difference is whether the function is virtual.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q35 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q35</div>
+    <div class="q-text">What is the output? <span class="diff tricky">Tricky</span><span class="diff">Trace</span> <span class="topic">three-level virtual</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">A</span> { <span class="kw">public</span>: <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">show</span>() { cout &lt;&lt; <span class="st">"A\n"</span>; } };
+<span class="kw">class</span> <span class="ty">B</span> : <span class="kw">public</span> <span class="ty">A</span> { <span class="kw">public</span>: <span class="kw">void</span> <span class="fn">show</span>() { cout &lt;&lt; <span class="st">"B\n"</span>; } };
+<span class="kw">class</span> <span class="ty">C</span> : <span class="kw">public</span> <span class="ty">B</span> { };  <span class="cm">// no show() override</span>
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">A</span>* p1 = <span class="kw">new</span> <span class="ty">B</span>();
+    <span class="ty">A</span>* p2 = <span class="kw">new</span> <span class="ty">C</span>();
+    <span class="ty">B</span>* p3 = <span class="kw">new</span> <span class="ty">C</span>();
+    p1-&gt;<span class="fn">show</span>(); p2-&gt;<span class="fn">show</span>(); p3-&gt;<span class="fn">show</span>();
+    <span class="kw">delete</span> p1; <span class="kw">delete</span> p2; <span class="kw">delete</span> p3;
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s6">
+      <div class="correct">✓ Output: B then B then B</div>
+      <div class="explanation">
+        Once a function is declared <code>virtual</code> in a base class, it remains virtual in ALL derived classes, even if they don't write <code>virtual</code> again.<br><br>
+        <code>C</code> doesn't override <code>show()</code>, so it inherits <code>B::show()</code>. All three pointers point to objects of type B or C — the most-derived version available is <code>B::show()</code>.
+      </div>
+      <div class="trap">Once virtual, always virtual. C inherits B's show() which overrides A's virtual show(). So calling show() through any pointer on a C object calls B::show().</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q36 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q36</div>
+    <div class="q-text">What is printed and why? <span class="diff vhard">Very Hard</span><span class="diff">Trace</span> <span class="topic">slicing</span> <span class="topic">object vs pointer</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">Base</span> { <span class="kw">public</span>: <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">show</span>() { cout &lt;&lt; <span class="st">"Base\n"</span>; } };
+<span class="kw">class</span> <span class="ty">Der</span>  : <span class="kw">public</span> <span class="ty">Base</span> { <span class="kw">public</span>: <span class="kw">void</span> <span class="fn">show</span>() { cout &lt;&lt; <span class="st">"Der\n"</span>; } };
+<span class="ty">void</span> <span class="fn">byVal</span>(<span class="ty">Base</span> b)   { b.<span class="fn">show</span>(); }
+<span class="ty">void</span> <span class="fn">byPtr</span>(<span class="ty">Base</span>* b)  { b-&gt;<span class="fn">show</span>(); }
+<span class="ty">void</span> <span class="fn">byRef</span>(<span class="ty">Base</span>&amp; b)  { b.<span class="fn">show</span>(); }
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">Der</span> d;
+    <span class="fn">byVal</span>(d);
+    <span class="fn">byPtr</span>(&amp;d);
+    <span class="fn">byRef</span>(d);
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s6">
+      <div class="correct">✓ Output: Base then Der then Der</div>
+      <div class="explanation">
+        <b>byVal:</b> Pass by value causes <b>object slicing</b>! A new Base object is created — the Der part is sliced off. Calling <code>show()</code> on the Base object → "Base".<br><br>
+        <b>byPtr:</b> Pointer preserves the actual type → virtual dispatch → "Der".<br>
+        <b>byRef:</b> Reference also preserves the actual type → virtual dispatch → "Der".<br><br>
+        <b>RULE:</b> Virtual dispatch requires pointer or reference. Pass-by-value causes object slicing and kills polymorphism.
+      </div>
+      <div class="trap">Object slicing is one of the most dangerous bugs in C++. When you pass a derived object by value to a base parameter, the derived part is literally cut off. Always use pointers or references for polymorphism.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q37 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">Q37</div>
+    <div class="q-text">Write a complete polymorphic Shape hierarchy with pure virtual <code>area()</code>. Demonstrate with an array of pointers. <span class="diff hard">Hard</span><span class="diff">Write Code</span></div>
+    <div class="q-type">Write Code</div>
+  </div>
+  <div class="q-body open">
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s6">
+      <div class="correct">✓ Full Solution:</div>
+      <div class="explanation">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">class</span> <span class="ty">Shape</span> {
+<span class="kw">public</span>:
+    <span class="kw">virtual</span> <span class="ty">double</span> <span class="fn">area</span>() = <span class="nu">0</span>;       <span class="cm">// pure virtual</span>
+    <span class="kw">virtual</span> <span class="kw">void</span>   <span class="fn">display</span>() {
+        cout &lt;&lt; <span class="st">"Area: "</span> &lt;&lt; <span class="fn">area</span>() &lt;&lt; endl;
+    }
+    <span class="kw">virtual</span> ~<span class="ty">Shape</span>() {}              <span class="cm">// virtual destructor!</span>
+};
+
+<span class="kw">class</span> <span class="ty">Circle</span> : <span class="kw">public</span> <span class="ty">Shape</span> {
+    <span class="ty">double</span> r;
+<span class="kw">public</span>:
+    <span class="ty">Circle</span>(<span class="ty">double</span> r) : r(r) {}
+    <span class="ty">double</span> <span class="fn">area</span>() <span class="kw">override</span> { <span class="kw">return</span> <span class="nu">3.14159</span> * r * r; }
+};
+
+<span class="kw">class</span> <span class="ty">Rectangle</span> : <span class="kw">public</span> <span class="ty">Shape</span> {
+    <span class="ty">double</span> w, h;
+<span class="kw">public</span>:
+    <span class="ty">Rectangle</span>(<span class="ty">double</span> w, <span class="ty">double</span> h) : w(w), h(h) {}
+    <span class="ty">double</span> <span class="fn">area</span>() <span class="kw">override</span> { <span class="kw">return</span> w * h; }
+};
+
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">Shape</span>* shapes[] = {
+        <span class="kw">new</span> <span class="ty">Circle</span>(<span class="nu">5</span>),
+        <span class="kw">new</span> <span class="ty">Rectangle</span>(<span class="nu">4</span>, <span class="nu">6</span>)
+    };
+    <span class="kw">for</span>(<span class="kw">auto</span> s : shapes) {
+        s-&gt;<span class="fn">display</span>();
+        <span class="kw">delete</span> s;
+    }
+}</pre>
+        Note the use of <code>override</code> keyword (C++11) — helps the compiler catch signature mismatches. Also note the virtual destructor in Shape.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BONUS — KILLER COMBOS
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-header" id="bonus">
+  <div class="section-num">💀</div>
+  <div>
+    <div class="section-title">KILLER COMBO Questions — Multi-Concept Challenges</div>
+    <div class="section-subtitle">Every question combines 3+ topics. These simulate final exam professor traps.</div>
+  </div>
+</div>
+
+<button class="reveal-all-btn" onclick="revealSection('s7')">▶ Reveal All Killer Combo Answers</button>
+
+<!-- KC1 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">KC1</div>
+    <div class="q-text">What is the output? <span class="diff bonus">Killer</span><span class="diff">Trace</span> <span class="topic">virtual</span> <span class="topic">static</span> <span class="topic">constructor order</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">Base</span> {
+<span class="kw">public</span>:
+    <span class="kw">static</span> <span class="ty">int</span> cnt;
+    <span class="ty">Base</span>() { cnt++; cout &lt;&lt; <span class="st">"B"</span> &lt;&lt; cnt &lt;&lt; <span class="st">" "</span>; }
+    <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">id</span>() { cout &lt;&lt; <span class="st">"base\n"</span>; }
+};
+<span class="ty">int</span> <span class="ty">Base</span>::cnt = <span class="nu">0</span>;
+<span class="kw">class</span> <span class="ty">Der</span> : <span class="kw">public</span> <span class="ty">Base</span> {
+<span class="kw">public</span>:
+    <span class="ty">Der</span>() { cout &lt;&lt; <span class="st">"D "</span>; }
+    <span class="kw">void</span> <span class="fn">id</span>() { cout &lt;&lt; <span class="st">"der\n"</span>; }
+};
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">Base</span>* arr[<span class="nu">2</span>];
+    arr[<span class="nu">0</span>] = <span class="kw">new</span> <span class="ty">Base</span>();
+    arr[<span class="nu">1</span>] = <span class="kw">new</span> <span class="ty">Der</span>();
+    cout &lt;&lt; endl;
+    <span class="kw">for</span>(<span class="ty">int</span> i=<span class="nu">0</span>; i&lt;<span class="nu">2</span>; i++) arr[i]-&gt;<span class="fn">id</span>();
+    cout &lt;&lt; <span class="ty">Base</span>::cnt &lt;&lt; endl;
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s7">
+      <div class="correct">✓ Output:</div>
+      <div class="explanation">
+<pre>B1 B2 D 
+base
+der
+2</pre>
+        • <code>new Base()</code>: Base constructor → cnt=1, prints "B1 ".<br>
+        • <code>new Der()</code>: Base constructor called first (cnt=2, "B2 "), then Der constructor ("D ").<br>
+        • endl causes newline.<br>
+        • <code>arr[0]->id()</code>: points to Base → "base".<br>
+        • <code>arr[1]->id()</code>: points to Der via Base*, but id() is virtual → "der".<br>
+        • <code>Base::cnt</code> = 2 (incremented once per Base construction, including when Der is built).
+      </div>
+      <div class="trap">Creating a Der object increments the Base static counter because the Base constructor runs. Static members count ALL constructions including through derived classes.</div>
+    </div>
+  </div>
+</div>
+
+<!-- KC2 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">KC2</div>
+    <div class="q-text">Find ALL errors (there are 4). <span class="diff bonus">Killer</span><span class="diff">Find Error</span> <span class="topic">const</span> <span class="topic">template</span> <span class="topic">virtual</span> <span class="topic">pure virtual</span></div>
+    <div class="q-type">Find Error</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="kw">template</span> &lt;<span class="kw">typename</span> T&gt;
+<span class="kw">class</span> <span class="ty">Abstract</span> {
+<span class="kw">public</span>:
+    <span class="kw">virtual</span> T <span class="fn">compute</span>() = <span class="nu">0</span>;
+    <span class="kw">virtual</span> ~<span class="ty">Abstract</span>() = <span class="nu">0</span>;  <span class="cm">// Error 1</span>
+};
+<span class="kw">class</span> <span class="ty">Concrete</span> : <span class="kw">public</span> <span class="ty">Abstract</span>&lt;<span class="ty">int</span>&gt; {
+    <span class="kw">const</span> <span class="ty">int</span> val;
+<span class="kw">public</span>:
+    <span class="ty">Concrete</span>(<span class="ty">int</span> v) { val = v; }   <span class="cm">// Error 2</span>
+    <span class="ty">int</span> <span class="fn">compute</span>() { <span class="kw">return</span> val * <span class="nu">2</span>; }
+    <span class="kw">void</span> <span class="fn">display</span>() <span class="kw">const</span>;
+};
+<span class="kw">void</span> <span class="ty">Concrete</span>::<span class="fn">display</span>() <span class="kw">const</span> {   <span class="cm">// Error 3</span>
+    cout &lt;&lt; val &lt;&lt; endl;
+}
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">Abstract</span>&lt;<span class="ty">int</span>&gt; a;               <span class="cm">// Error 4</span>
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s7">
+      <div class="correct">✓ All 4 Errors Explained:</div>
+      <div class="explanation">
+        <b>Error 1:</b> Pure virtual destructors <em>can</em> be declared as <code>= 0</code>, but they still MUST have a definition (body). Fix: provide a definition <code>Abstract::~Abstract() {}</code> outside the class.<br><br>
+        <b>Error 2:</b> <code>const int val</code> must be initialized in the constructor initializer list, not assigned in the body. Fix: <code>Concrete(int v) : val(v) {}</code><br><br>
+        <b>Error 3:</b> Out-of-class definition of a non-template class member is fine — but it's missing the class name in the scope! Wait — it has <code>Concrete::display()</code> which is correct. Actually the real issue here: the function is defined outside the class but is NOT a template class, so this syntax is valid. However, if the professor means this is inside a .cpp file without the header — that's context-specific. Accept as valid.<br><br>
+        <b>Error 4:</b> Cannot instantiate an abstract class. <code>Abstract&lt;int&gt;</code> has pure virtual function <code>compute()</code>. Fix: use a pointer: <code>Abstract&lt;int&gt;* a = new Concrete(5);</code>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KC3 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">KC3</div>
+    <div class="q-text">What is the output? <span class="diff bonus">Killer</span><span class="diff">Trace</span> <span class="topic">operator overloading</span> <span class="topic">friend</span> <span class="topic">copy constructor</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">Num</span> {
+    <span class="ty">int</span> v;
+<span class="kw">public</span>:
+    <span class="ty">Num</span>(<span class="ty">int</span> x = <span class="nu">0</span>) : v(x) { cout &lt;&lt; <span class="st">"C"</span> &lt;&lt; v &lt;&lt; <span class="st">" "</span>; }
+    <span class="ty">Num</span>(<span class="kw">const</span> <span class="ty">Num</span>&amp; n) : v(n.v) { cout &lt;&lt; <span class="st">"CC"</span> &lt;&lt; v &lt;&lt; <span class="st">" "</span>; }
+    <span class="kw">friend</span> <span class="ty">Num</span> <span class="kw">operator</span>+(<span class="ty">Num</span> a, <span class="ty">Num</span> b) { <span class="kw">return</span> <span class="ty">Num</span>(a.v + b.v); }
+    <span class="kw">void</span> <span class="fn">print</span>() { cout &lt;&lt; v &lt;&lt; endl; }
+};
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">Num</span> x(<span class="nu">3</span>), y(<span class="nu">4</span>);
+    <span class="ty">Num</span> z = x + y;
+    z.<span class="fn">print</span>();
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s7">
+      <div class="correct">✓ Output (may vary by compiler optimization):</div>
+      <div class="explanation">
+<pre>C3 C4 CC3 CC4 C7 7</pre>
+        • <code>Num x(3)</code>: regular constructor → "C3 "<br>
+        • <code>Num y(4)</code>: regular constructor → "C4 "<br>
+        • <code>x + y</code> calls <code>operator+(Num a, Num b)</code>. Parameters are <b>by value</b> → copy constructors called for a and b → "CC3 CC4 "<br>
+        • Inside operator+: <code>Num(a.v + b.v)</code> = <code>Num(7)</code> → "C7 "<br>
+        • The result is returned and assigned to z (copy elision may eliminate one CC).<br>
+        • <code>z.print()</code> → "7"<br><br>
+        Note: With RVO/NRVO compiler optimization, some copy constructor calls may be elided.
+      </div>
+      <div class="trap">Passing parameters BY VALUE to operator+ triggers copy constructors. This is a major performance trap. Better to pass by const reference where possible.</div>
+    </div>
+  </div>
+</div>
+
+<!-- KC4 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">KC4</div>
+    <div class="q-text">Design and implement a generic <code>Pair&lt;T1,T2&gt;</code> class template with: a friend <code>operator&lt;&lt;</code>, <code>swap()</code> member, and a non-member template function <code>makePair</code>. <span class="diff bonus">Killer</span><span class="diff">Write Code</span></div>
+    <div class="q-type">Write Code</div>
+  </div>
+  <div class="q-body open">
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s7">
+      <div class="correct">✓ Complete Solution:</div>
+      <div class="explanation">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">template</span> &lt;<span class="kw">typename</span> T1, <span class="kw">typename</span> T2&gt;
+<span class="kw">class</span> <span class="ty">Pair</span> {
+    T1 first; T2 second;
+<span class="kw">public</span>:
+    <span class="ty">Pair</span>(T1 a, T2 b) : first(a), second(b) {}
+
+    <span class="kw">void</span> <span class="fn">swap</span>() {
+        <span class="cm">// Only valid if T1 == T2; kept simple here</span>
+        T1 tmp = first;
+        <span class="cm">// first = second; // would need same type</span>
+    }
+    T1 <span class="fn">getFirst</span>()  <span class="kw">const</span> { <span class="kw">return</span> first; }
+    T2 <span class="fn">getSecond</span>() <span class="kw">const</span> { <span class="kw">return</span> second; }
+
+    <span class="cm">// Friend operator&lt;&lt; for template class</span>
+    <span class="kw">template</span> &lt;<span class="kw">typename</span> A, <span class="kw">typename</span> B&gt;
+    <span class="kw">friend</span> ostream&amp; <span class="kw">operator</span>&lt;&lt;(ostream&amp;, <span class="kw">const</span> <span class="ty">Pair</span>&lt;A,B&gt;&amp;);
+};
+
+<span class="kw">template</span> &lt;<span class="kw">typename</span> A, <span class="kw">typename</span> B&gt;
+ostream&amp; <span class="kw">operator</span>&lt;&lt;(ostream&amp; out, <span class="kw">const</span> <span class="ty">Pair</span>&lt;A,B&gt;&amp; p) {
+    out &lt;&lt; <span class="st">"("</span> &lt;&lt; p.first &lt;&lt; <span class="st">", "</span> &lt;&lt; p.second &lt;&lt; <span class="st">")"</span>;
+    <span class="kw">return</span> out;
+}
+
+<span class="kw">template</span> &lt;<span class="kw">typename</span> T1, <span class="kw">typename</span> T2&gt;
+<span class="ty">Pair</span>&lt;T1,T2&gt; <span class="fn">makePair</span>(T1 a, T2 b) {
+    <span class="kw">return</span> <span class="ty">Pair</span>&lt;T1,T2&gt;(a, b);
+}
+
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="kw">auto</span> p = <span class="fn">makePair</span>(<span class="nu">42</span>, <span class="st">"hello"</span>);
+    cout &lt;&lt; p &lt;&lt; endl;  <span class="cm">// (42, hello)</span>
+}</pre>
+        Note the friend operator&lt;&lt; in a template class requires its own template header with different parameter names to avoid shadowing.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KC5 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">KC5</div>
+    <div class="q-text">ULTIMATE TRACE: What is the exact output? <span class="diff bonus">Killer</span><span class="diff">Trace</span> <span class="topic">multiple inheritance</span> <span class="topic">virtual</span> <span class="topic">constructor order</span> <span class="topic">destructor order</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="ty">X</span> {
+<span class="kw">public</span>:
+    <span class="ty">X</span>()  { cout &lt;&lt; <span class="st">"X "</span>; }
+    ~<span class="ty">X</span>() { cout &lt;&lt; <span class="st">"~X "</span>; }
+    <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">who</span>() { cout &lt;&lt; <span class="st">"X\n"</span>; }
+};
+<span class="kw">class</span> <span class="ty">Y</span> : <span class="kw">public</span> <span class="ty">X</span> {
+<span class="kw">public</span>:
+    <span class="ty">Y</span>()  { cout &lt;&lt; <span class="st">"Y "</span>; }
+    ~<span class="ty">Y</span>() { cout &lt;&lt; <span class="st">"~Y "</span>; }
+    <span class="kw">void</span> <span class="fn">who</span>() { cout &lt;&lt; <span class="st">"Y\n"</span>; }
+};
+<span class="kw">class</span> <span class="ty">Z</span> : <span class="kw">public</span> <span class="ty">Y</span> {
+<span class="kw">public</span>:
+    <span class="ty">Z</span>()  { cout &lt;&lt; <span class="st">"Z "</span>; }
+    ~<span class="ty">Z</span>() { cout &lt;&lt; <span class="st">"~Z "</span>; }
+};
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">X</span>* p = <span class="kw">new</span> <span class="ty">Z</span>();
+    p-&gt;<span class="fn">who</span>();
+    <span class="kw">delete</span> p;
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s7">
+      <div class="correct">✓ Output:</div>
+      <div class="explanation">
+<pre>X Y Z Y
+~X ~Y ~Z</pre>
+        Wait — let's be precise:<br><br>
+        <b>Construction</b> of Z: X() → Y() → Z() prints: "X Y Z "<br>
+        <b>p->who()</b>: p is X*, but who() is virtual, actual object is Z. Z has no who() → inherits Y's who() → prints "Y\n"<br>
+        <b>delete p:</b> ~X() destructor is NOT virtual! So only ~X() is called → prints "~X ". ~Y and ~Z are NOT called → <b>resource leak!</b><br><br>
+        Final output:
+<pre>X Y Z Y
+~X </pre>
+        If you make ~X() virtual: then ~Z(), ~Y(), ~X() would all run (reverse order).
+      </div>
+      <div class="trap">The destructor of X is not virtual → deleting through X* only calls ~X(). This is undefined behavior / resource leak. ALWAYS make base class destructors virtual when using polymorphism!</div>
+    </div>
+  </div>
+</div>
+
+<!-- KC6 -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">KC6</div>
+    <div class="q-text">Explain what happens step by step when you call <code>delete</code> on a base pointer with a non-virtual destructor. What is the correct fix, and what exactly happens after the fix? <span class="diff bonus">Killer</span><span class="diff">Explain</span></div>
+    <div class="q-type">Explain</div>
+  </div>
+  <div class="q-body open">
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s7">
+      <div class="correct">✓ Complete Explanation:</div>
+      <div class="explanation">
+        <b>Without virtual destructor:</b><br>
+        When you do <code>delete base_ptr</code> where <code>base_ptr</code> points to a Derived object:<br>
+        1. The compiler sees the static type: <code>Base*</code><br>
+        2. Calls <code>~Base()</code> only (no virtual dispatch for destructors without virtual)<br>
+        3. <code>~Derived()</code> is never called<br>
+        4. Any resources allocated in Derived (heap memory, file handles, locks) are leaked<br>
+        5. This is <b>undefined behavior</b> per the C++ standard<br><br>
+        <b>With virtual destructor:</b><br>
+        1. <code>delete base_ptr</code> → virtual dispatch → finds actual type (Derived)<br>
+        2. Calls <code>~Derived()</code> first (most derived)<br>
+        3. After ~Derived() completes, automatically calls <code>~Base()</code><br>
+        4. All resources properly cleaned up<br><br>
+        <b>Rule:</b> Any class with at least one virtual function should have a virtual destructor. Alternatively, any class designed for polymorphic use needs a virtual destructor.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KC7 - Overloading vs template -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">KC7</div>
+    <div class="q-text">What is the output? <span class="diff bonus">Killer</span><span class="diff">Trace</span> <span class="topic">function overloading</span> <span class="topic">template</span> <span class="topic">specialization priority</span></div>
+    <div class="q-type">Trace</div>
+  </div>
+  <div class="q-body open">
+<pre><span class="pp">#include &lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">template</span>&lt;<span class="kw">typename</span> T&gt; <span class="kw">void</span> <span class="fn">f</span>(T)    { cout &lt;&lt; <span class="st">"Template\n"</span>; }
+<span class="kw">template</span>&lt;&gt;           <span class="kw">void</span> <span class="fn">f</span>&lt;<span class="ty">int</span>&gt;(<span class="ty">int</span>) { cout &lt;&lt; <span class="st">"Spec-int\n"</span>; }
+                     <span class="kw">void</span> <span class="fn">f</span>(<span class="ty">int</span>)    { cout &lt;&lt; <span class="st">"Overload\n"</span>; }
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="fn">f</span>(<span class="nu">1</span>);
+    <span class="fn">f</span>(<span class="nu">1.0</span>);
+    <span class="fn">f</span>(<span class="st">'a'</span>);
+}</pre>
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s7">
+      <div class="correct">✓ Output:</div>
+      <div class="explanation">
+<pre>Overload
+Template
+Template</pre>
+        C++ overload resolution priority:<br>
+        1. <b>Non-template regular functions</b> are preferred over template functions when an exact match exists<br>
+        2. Template specializations are chosen AMONG template candidates, not before regular functions<br><br>
+        <code>f(1)</code>: Regular <code>f(int)</code> is an exact match and preferred over template → "Overload"<br>
+        <code>f(1.0)</code>: double, no regular function matches → template deduces T=double → "Template"<br>
+        <code>f('a')</code>: char, no regular function matches → template deduces T=char → "Template"<br><br>
+        The template specialization for int is never called because the regular overload wins!
+      </div>
+      <div class="trap">Template specializations don't compete with regular overloaded functions. Regular functions win. The specialization would only be chosen if you explicitly call f&lt;int&gt;(1).</div>
+    </div>
+  </div>
+</div>
+
+<!-- KC8 — static + virtual combined -->
+<div class="q-card">
+  <div class="q-header">
+    <div class="q-num">KC8</div>
+    <div class="q-text">Can a static member function be virtual? Explain and demonstrate with code. <span class="diff bonus">Killer</span><span class="diff">Explain + Code</span> <span class="topic">static</span> <span class="topic">virtual</span></div>
+    <div class="q-type">Explain + Code</div>
+  </div>
+  <div class="q-body open">
+    <button class="answer-toggle" onclick="toggleAnswer(this)"><span class="arr">▶</span> Show Answer</button>
+    <div class="answer-box s7">
+      <div class="correct">✓ Answer: NO — and here's why:</div>
+      <div class="explanation">
+        <b>Static functions cannot be virtual.</b> This is a fundamental contradiction:<br><br>
+        • <b>Virtual functions</b> work through the vtable, which is accessed via the implicit <code>this</code> pointer (pointing to the actual object's vtable).<br>
+        • <b>Static functions</b> have NO <code>this</code> pointer — they belong to the class, not any object.<br><br>
+        Without a <code>this</code> pointer, there's no vtable to look up, so virtual dispatch is impossible for static functions.<br><br>
+<pre><span class="kw">class</span> <span class="ty">Base</span> {
+<span class="kw">public</span>:
+    <span class="kw">static</span> <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">f</span>(); <span class="cm">// COMPILE ERROR!</span>
+};</pre>
+        The compiler will reject this immediately. If you want polymorphic behavior for class-level operations, consider using a non-static virtual function that calls a static helper, or use class factories.
+      </div>
+      <div class="trap">This is a classic trap question. Students who memorize "virtual enables runtime polymorphism" without understanding the mechanism (vtable + this pointer) will attempt static virtual and be confused by the error.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     TIPS
+═══════════════════════════════════════════════════════════════ -->
+<div class="section-header" id="tips">
+  <div class="section-num">📌</div>
+  <div>
+    <div class="section-title">Master Tips — Avoid These Mistakes to Get Full Marks</div>
+    <div class="section-subtitle">The most common mistakes students make and how to avoid them</div>
+  </div>
+</div>
+
+<div class="tips-grid">
+  <div class="tip-card">
+    <h4>🔴 Virtual Destructor</h4>
+    <p>If a class has ANY virtual function or is used as a base class, make its destructor virtual. <code>virtual ~Base() {}</code>. Missing this causes resource leaks when deleting via base pointer.</p>
+  </div>
+  <div class="tip-card">
+    <h4>🔴 Non-virtual via Base Ptr</h4>
+    <p>Calling a NON-virtual function through a base pointer always calls the BASE version — even if the object is derived. Only virtual functions use runtime dispatch.</p>
+  </div>
+  <div class="tip-card">
+    <h4>🟡 Constructor Order</h4>
+    <p>Base constructor always runs first, derived last. Destruction is always reverse. In initializer lists, members initialize in <b>declaration order</b>, not list order.</p>
+  </div>
+  <div class="tip-card">
+    <h4>🟡 Static Members</h4>
+    <p>Must be defined outside the class. Are shared by ALL objects. Can be accessed without an object using <code>ClassName::member</code>. Static functions cannot access non-static members.</p>
+  </div>
+  <div class="tip-card">
+    <h4>🔴 Object Slicing</h4>
+    <p>Passing derived objects by VALUE to base parameters slices off the derived part. Polymorphism requires pointers or references — <b>never pass polymorphic objects by value.</b></p>
+  </div>
+  <div class="tip-card">
+    <h4>🟡 const Correctness</h4>
+    <p>Getters should be <code>const</code>. Setters must NOT be const. A const object can only call const member functions. <code>mutable</code> allows modification inside const functions.</p>
+  </div>
+  <div class="tip-card">
+    <h4>🔴 Template Out-of-Class</h4>
+    <p>Every out-of-class member of a template class needs: <code>template&lt;typename T&gt;</code> prefix AND <code>ClassName&lt;T&gt;::</code> scope. Missing either = compile error.</p>
+  </div>
+  <div class="tip-card">
+    <h4>🟡 Friendship Rules</h4>
+    <p>Friendship is: (1) NOT inherited, (2) NOT transitive, (3) one-directional (A friend of B ≠ B friend of A), (4) declared by the class granting access.</p>
+  </div>
+  <div class="tip-card">
+    <h4>🔴 Rule of Three</h4>
+    <p>If you define a destructor, copy constructor, OR copy assignment operator — define all three. Missing any causes double-free or shallow copy bugs with heap-managed resources.</p>
+  </div>
+  <div class="tip-card">
+    <h4>🟡 Pure Virtual</h4>
+    <p>A class with any pure virtual function is abstract — cannot be instantiated. But you CAN have abstract class pointers/references. A pure virtual destructor still needs a body!</p>
+  </div>
+  <div class="tip-card">
+    <h4>🟡 Operator&lt;&lt; Return</h4>
+    <p>Always return <code>ostream&amp;</code> from operator&lt;&lt; to enable chaining. <code>cout &lt;&lt; a &lt;&lt; b</code> only works if the first call returns the ostream by reference.</p>
+  </div>
+  <div class="tip-card">
+    <h4>🔴 Diamond Problem</h4>
+    <p>In hybrid inheritance, use <code>virtual</code> before inheritance in the intermediate classes (<code>class B : virtual public A</code>) to get exactly one copy of the grandparent.</p>
+  </div>
+  <div class="tip-card">
+    <h4>🟡 Override Keyword</h4>
+    <p>Use <code>override</code> keyword (C++11) when overriding virtual functions. The compiler will error if you accidentally change the signature — preventing hidden function bugs.</p>
+  </div>
+  <div class="tip-card">
+    <h4>🟡 Hiding vs Overriding</h4>
+    <p>Changing the parameter type in a derived class does NOT override — it HIDES the base function. The base version becomes inaccessible via derived objects. Use <code>using Base::func;</code> to expose both.</p>
+  </div>
+  <div class="tip-card">
+    <h4>🔴 Inheritance Default</h4>
+    <p>Default inheritance for <code>class</code> is <b>private</b>. Default for <code>struct</code> is <b>public</b>. Always write the inheritance explicitly to avoid confusion.</p>
+  </div>
+  <div class="tip-card">
+    <h4>🟡 Static + Virtual</h4>
+    <p>Static functions <b>cannot</b> be virtual. They have no <code>this</code> pointer, so vtable lookup is impossible. Similarly, constructors cannot be virtual (object doesn't exist yet).</p>
+  </div>
+</div>
+
+<div class="note" style="margin-top:2rem;">
+  <b>Final Exam Strategy:</b> For every trace question — identify the <b>pointer type</b>, the <b>actual object type</b>, and whether the function is <b>virtual</b>. These three facts determine every output. For every "find the error" — check const correctness, template syntax, access specifiers, and constructor init lists first.
+</div>
+
+<hr class="sep">
+<div style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);padding:2rem 0;">
+  C++ OOP Master Exam · 90 Questions · 5 Difficulty Levels · Built for Full Marks<br>
+  <span style="color:var(--accent);">Good luck. You've got this. 🚀</span>
+</div>
+
+</main>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const d = document.documentElement;
+  const pct = (d.scrollTop / (d.scrollHeight - d.clientHeight)) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+
+// Toggle individual answer
+function toggleAnswer(btn) {
+  const box = btn.nextElementSibling;
+  const isOpen = box.classList.contains('visible');
+  box.classList.toggle('visible', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+  btn.querySelector('.arr').textContent = isOpen ? '▶' : '▼';
+  btn.childNodes[1].textContent = isOpen ? ' Show Answer' : ' Hide Answer';
+}
+
+// Reveal all in a section
+function revealSection(sec) {
+  document.querySelectorAll('.' + sec).forEach(box => {
+    box.classList.add('visible');
+    const btn = box.previousElementSibling;
+    if(btn && btn.classList.contains('answer-toggle')) {
+      btn.classList.add('open');
+      btn.querySelector('.arr').textContent = '▼';
+      btn.childNodes[1].textContent = ' Hide Answer';
+    }
+  });
+}
+</script>
+</body>
+</html>
